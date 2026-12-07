@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, and **The GitHub Copilot app**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, and **Explore GitHub Copilot plans and their associated management and customization features**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -258,6 +258,37 @@ The native desktop app for macOS, Windows, and Linux coordinates agent-assisted 
 - App workflows include reviewing diffs, monitoring checks and CI, responding to feedback, and progressing pull requests. Agent Merge can help address review comments and failing checks; review proposed changes before merging.
 
 ### [Management and customization considerations with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/)
+
+#### [Explore GitHub Copilot plans and their associated management and customization features](https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/2-explore-github-copilot-plans-associated-management-customization-features)
+
+The Learn unit compares a grouped **Free/Pro** column with **Business** and **Enterprise** across two feature sets. In its tables, `Yes` means the feature is listed and `No` means it is not.
+
+**Management and policy features in the unit's comparison**
+
+| Feature | Free / Pro | Business | Enterprise |
+| --- | --- | --- | --- |
+| Public-code filter | Yes | Yes | Yes |
+| User management | No | Yes | Yes |
+| Data excluded from model training by default | No | Yes | Yes |
+| Enterprise-grade security | No | Yes | Yes |
+| IP indemnity | No | Yes | Yes |
+| Content exclusions | No | Yes | Yes |
+| SAML single sign-on | No | Yes | Yes |
+| Requires GitHub Enterprise Cloud | No | No | Yes |
+| Usage metrics | No | Yes | Yes |
+
+**Customization features in the unit's comparison**
+
+| Feature | Free / Pro | Business | Enterprise |
+| --- | --- | --- | --- |
+| Tailor chat to a private codebase | No | No | Yes |
+| Copilot Extensions integrations (public beta) | Yes | Yes | Yes |
+| Build a private extension for internal tooling (public beta) | Yes | Yes | Yes |
+| Attach knowledge bases to chat for organizational context | No | No | Yes |
+
+Use the comparison to identify the kind of need to investigate: centralized user and policy controls, privacy/security protections, usage visibility, private-code context, or organizational knowledge sources. The unit also calls out data collection and retention as factors to consider when selecting a plan.
+
+**Current-plan caveat:** These tables are the snapshot presented by this Learn unit, last updated in 2024. Current GitHub documentation lists additional plans and can change feature eligibility, controls, and terminology. Use the [current GitHub plan comparison](https://docs.github.com/en/copilot/get-started/plans) and organization policies for purchasing or configuration decisions; do not memorize these tables, quotas, or prices as current guarantees.
 
 ### [Developer use cases for AI with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/)
 

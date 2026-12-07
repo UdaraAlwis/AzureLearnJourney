@@ -59,6 +59,23 @@ test('uppercase question includes complete code and identifies the missing call'
     assert.match(question.explanation, /message\.upper\(\)/)
 })
 
+test('plan-management questions use concrete scenarios and reviewed answer keys', () => {
+    const expectedAnswers = {
+        'github-copilot-plans-customization-01': [0, 1],
+        'github-copilot-plans-customization-02': [3],
+        'github-copilot-plans-customization-03': [0, 0, 1, 1],
+        'github-copilot-plans-customization-04': [1],
+        'github-copilot-plans-customization-05': [0, 1, 0],
+        'github-copilot-plans-customization-06': [0, 1, 2],
+    }
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)

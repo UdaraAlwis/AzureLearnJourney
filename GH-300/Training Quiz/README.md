@@ -1,6 +1,6 @@
 # GH-300 GitHub Copilot Practice Quiz
 
-A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). Questions are added only after a Microsoft Learn unit is completed and its exact URL shared. See the study notes for current unit coverage.
+A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). The bank currently contains 134 original questions across 20 completed Microsoft Learn units. Questions are added only after a unit is completed and its exact URL shared. See the study notes for current unit coverage.
 
 From this directory:
 
@@ -28,9 +28,9 @@ Use **Practice by question type** to open a format directly, **Mixed practice** 
 
 Ordering and row-based answers require all positions to be filled before submission and are graded position by position. The whole question must be correct to count as mastered; this is the app's rule, not a claim about official partial-credit scoring. Submission locks controls until the next question. Existing question IDs and the storage key are preserved.
 
-## Content Audit (2026-11-09)
+## Content Audit Baseline (2026-11-09)
 
-Manually reviewed all 93 prompts, choices, answer keys, explanations, and artifacts against their 14 exact linked Learn units. Cross-checked changing plan and data-policy claims with [GitHub's current plan documentation](https://docs.github.com/en/copilot/get-started/plans) and [personal model-training controls](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements). Corrected or clarified 22 questions; retained 71. All IDs, answer-index keys, and saved mastery were preserved; one question changed from multiple-select to single-select because it has exactly one correct option. Revisit corrected topics even if previously marked mastered.
+This dated baseline records a manual review of the original 93 questions across 14 units against their exact linked Learn sources. Cross-checked changing plan and data-policy claims with [GitHub's current plan documentation](https://docs.github.com/en/copilot/get-started/plans) and [personal model-training controls](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements). Corrected or clarified 22 questions; retained 71. Subsequent units were added after this review and are not represented in its table. All existing IDs, answer-index keys, and saved mastery were preserved during additions.
 
 | Completed unit | Questions reviewed | Audit result |
 | --- | ---: | --- |
