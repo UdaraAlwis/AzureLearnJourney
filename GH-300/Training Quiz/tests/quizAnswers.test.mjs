@@ -61,10 +61,10 @@ test('uppercase question includes complete code and identifies the missing call'
 
 test('plan-management questions use concrete scenarios and reviewed answer keys', () => {
     const expectedAnswers = {
-        'github-copilot-plans-customization-01': [0, 1],
-        'github-copilot-plans-customization-02': [3],
-        'github-copilot-plans-customization-03': [0, 0, 1, 1],
-        'github-copilot-plans-customization-04': [1],
+        'github-copilot-plans-customization-01': [0, 1, 2],
+        'github-copilot-plans-customization-02': [0],
+        'github-copilot-plans-customization-03': [1, 1, 2, 0],
+        'github-copilot-plans-customization-04': [0],
         'github-copilot-plans-customization-05': [0, 1, 0],
         'github-copilot-plans-customization-06': [0, 1, 2],
     }
@@ -74,6 +74,26 @@ test('plan-management questions use concrete scenarios and reviewed answer keys'
         assert.deepEqual(question.correctChoiceIndexes, expected, id)
         assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
     }
+})
+
+test('contractual-protection questions preserve reviewed keys and current-terms caveats', () => {
+    const expectedAnswers = {
+        'github-copilot-contracts-public-code-01': [0],
+        'github-copilot-contracts-public-code-02': [1, 0, 0],
+        'github-copilot-contracts-public-code-03': [0, 1, 3],
+        'github-copilot-contracts-public-code-04': [0, 1, 2, 3, 4],
+        'github-copilot-contracts-public-code-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/3-github-copilot-contractual-protections-disabling-matching-public-code'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'github-copilot-contracts-public-code-01').prompt, /before March 5, 2026/)
+    assert.match(questions.find((item) => item.id === 'github-copilot-contracts-public-code-05').explanation, /main agreement provides for it/)
 })
 
 test('answer formats have consistent cardinality and complete content', () => {

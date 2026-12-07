@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, and **Explore GitHub Copilot plans and their associated management and customization features**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, and **Explore contractual protections in GitHub Copilot and disabling matching public code**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -261,34 +261,44 @@ The native desktop app for macOS, Windows, and Linux coordinates agent-assisted 
 
 #### [Explore GitHub Copilot plans and their associated management and customization features](https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/2-explore-github-copilot-plans-associated-management-customization-features)
 
-The Learn unit compares a grouped **Free/Pro** column with **Business** and **Enterprise** across two feature sets. In its tables, `Yes` means the feature is listed and `No` means it is not.
+The Learn unit's Free/Pro, Business, and Enterprise matrix is a historical teaching example. Use the current GitHub plan matrix below for present-day comparisons; availability can still depend on licensing, administrator policy, and product surface.
 
-**Management and policy features in the unit's comparison**
+**Current plan families**
 
-| Feature | Free / Pro | Business | Enterprise |
+| Scope | Plans | Management model |
+| --- | --- | --- |
+| Individual | Free, Student, Pro, Pro+, Max | Individuals manage personal Copilot settings. Free/Student have limited feature access; paid plans add capacity and model options. |
+| Organization | Business | Organizations centrally manage member access and Copilot policies. |
+| Enterprise | Enterprise; eligible enterprises may use Copilot Access | Enterprise is designed for GitHub Enterprise Cloud and includes Business capabilities plus enterprise features. Copilot Access has the same feature/model eligibility as Enterprise but usage is metered rather than covered by an included credit pool. |
+
+**Current feature comparison**
+
+| Feature | Individual plans | Business | Enterprise / eligible Copilot Access |
 | --- | --- | --- | --- |
-| Public-code filter | Yes | Yes | Yes |
-| User management | No | Yes | Yes |
-| Data excluded from model training by default | No | Yes | Yes |
-| Enterprise-grade security | No | Yes | Yes |
-| IP indemnity | No | Yes | Yes |
-| Content exclusions | No | Yes | Yes |
-| SAML single sign-on | No | Yes | Yes |
-| Requires GitHub Enterprise Cloud | No | No | Yes |
-| Usage metrics | No | Yes | Yes |
+| Personal or repository custom instructions | Yes | Yes | Yes |
+| Organization custom instructions | No | Yes | Yes |
+| Prompt files and MCP | Yes | Yes | Yes |
+| Block suggestions matching public code | Personal setting | Organization policy | Organization/enterprise policy |
+| Exclude specified files from Copilot | No | Yes | Yes |
+| Organization-wide feature/policy management | No | Yes | Yes |
+| Audit logs and pull request summaries | No | Yes | Yes |
+| Chat tailored to a private codebase | No | No | Yes |
+| Attach organizational knowledge bases to chat | No | No | Yes |
 
-**Customization features in the unit's comparison**
+For privacy, current GitHub documentation says Business and Enterprise customer data is not used to train AI models under its standard data-protection terms; personal-plan subscribers can disable model-training use in personal settings. This is separate from retention and from feature availability.
 
-| Feature | Free / Pro | Business | Enterprise |
-| --- | --- | --- | --- |
-| Tailor chat to a private codebase | No | No | Yes |
-| Copilot Extensions integrations (public beta) | Yes | Yes | Yes |
-| Build a private extension for internal tooling (public beta) | Yes | Yes | Yes |
-| Attach knowledge bases to chat for organizational context | No | No | Yes |
+For administration, organization owners manage policies for members. Enterprise-level policies can constrain what an organization may enable, so organization settings cannot override an explicit enterprise decision. Users with an organization-assigned seat inherit the organization's public-code matching policy rather than controlling that setting personally.
 
-Use the comparison to identify the kind of need to investigate: centralized user and policy controls, privacy/security protections, usage visibility, private-code context, or organizational knowledge sources. The unit also calls out data collection and retention as factors to consider when selecting a plan.
+When comparing options, identify whether the requirement is personal customization, organization-wide control, file exclusion, private-code context, or enterprise governance. GitHub changes plan names and entitlements; consult the [current plan comparison](https://docs.github.com/en/copilot/get-started/plans), [organization policy guide](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies), and [enterprise policy behavior](https://docs.github.com/en/copilot/concepts/enterprise/policies) before purchasing or changing settings. Prices, quotas, and older SAML/IP-indemnity claims are intentionally omitted here because they can change and weren't part of the current plan matrix reviewed.
 
-**Current-plan caveat:** These tables are the snapshot presented by this Learn unit, last updated in 2024. Current GitHub documentation lists additional plans and can change feature eligibility, controls, and terminology. Use the [current GitHub plan comparison](https://docs.github.com/en/copilot/get-started/plans) and organization policies for purchasing or configuration decisions; do not memorize these tables, quotas, or prices as current guarantees.
+#### [Explore contractual protections in GitHub Copilot and disabling matching public code](https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/3-github-copilot-contractual-protections-disabling-matching-public-code)
+
+Public-code matching settings control whether a suggestion that matches indexed public GitHub code is blocked or can be shown with a code reference.
+
+- For an organization- or enterprise-assigned Copilot seat, an administrator manages the public-code matching policy for members; a member's personal setting can be locked to that policy. An individually paid subscriber can manage the setting in personal Copilot settings.
+- When matching suggestions are allowed, or the product surface has no Block mode, references may show the matching repository, file, and available license information. The public-code index is limited to public GitHub repositories, is refreshed periodically, and may not include recent or changed content.
+- The Learn unit describes a legacy arrangement where Business/Enterprise IP indemnity requires public-code matching to be blocked. The [archived Copilot Product Specific Terms](https://github.com/customer-terms/github-copilot-product-specific-terms) applied to Business/Enterprise licenses purchased directly from GitHub before March 5, 2026; do not treat that clause as universal current legal protection.
+- The [Generative AI Services Terms](https://github.com/customer-terms/github-generative-ai-services-terms) apply to direct GitHub purchases under a volume licensing agreement. They say third-party claim defense applies only if the customer's main agreement provides for it. Microsoft-purchased services follow Microsoft Product Terms, while personal customers are governed by the GitHub Terms of Service. Check the applicable agreement rather than promising indemnity based only on a setting.
 
 ### [Developer use cases for AI with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/)
 

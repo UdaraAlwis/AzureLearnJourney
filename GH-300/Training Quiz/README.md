@@ -1,6 +1,6 @@
 # GH-300 GitHub Copilot Practice Quiz
 
-A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). The bank currently contains 134 original questions across 20 completed Microsoft Learn units. Questions are added only after a unit is completed and its exact URL shared. See the study notes for current unit coverage.
+A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). The bank currently contains 145 original questions across 21 completed Microsoft Learn units. Questions are added only after a unit is completed and its exact URL shared. See the study notes for current unit coverage.
 
 From this directory:
 
@@ -73,7 +73,7 @@ GitHub repository research:
 - [Ferozona/Github-Copilot](https://github.com/Ferozona/Github-Copilot) is a completed GitHub Skills exercise, not evidence about live exam formats.
 - [jhwon1917/gh300](https://github.com/jhwon1917/gh300) is a community study collection; its repository overview does not establish an authoritative exam-format specification. Its question files were not used.
 
-No external question bank, recalled exam item, leak, or dump was used. All added questions are original and linked to completed Microsoft Learn units. CLI installation procedures remain outside this bank until the relevant unit is completed and verified; older `gh copilot` extension workflows must not be assumed to describe today's Copilot CLI.
+No external question bank, recalled exam item, leak, or dump was used. All added questions are original and linked to completed Microsoft Learn units. CLI installation and workflow questions are now based on the completed Command Line unit; syntax and features can change, so check the current CLI documentation. Older `gh copilot` extension workflows must not be assumed to describe today's Copilot CLI.
 
 The app does not simulate labs, an entire live settings application, linked multi-question case-study navigation, a timer, review flags, or the secure exam browser. Use the official demo for the actual interface. There is no defensible way to guarantee this app reproduces every format on an individual GH-300 exam.
 
