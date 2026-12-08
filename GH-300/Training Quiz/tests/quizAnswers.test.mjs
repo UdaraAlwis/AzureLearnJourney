@@ -96,6 +96,25 @@ test('contractual-protection questions preserve reviewed keys and current-terms 
     assert.match(questions.find((item) => item.id === 'github-copilot-contracts-public-code-05').explanation, /main agreement provides for it/)
 })
 
+test('content-exclusion questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-content-exclusions-01': [0, 1, 2],
+        'copilot-content-exclusions-02': [0, 1, 2],
+        'copilot-content-exclusions-03': [1],
+        'copilot-content-exclusions-04': [0, 1, 2, 3],
+        'copilot-content-exclusions-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/4-manage-content-exclusions'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-content-exclusions-03').explanation, /not an operating-system permission/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
