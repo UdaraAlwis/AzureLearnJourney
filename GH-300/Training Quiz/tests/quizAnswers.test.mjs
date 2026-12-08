@@ -191,6 +191,25 @@ test('SDLC questions preserve reviewed keys and their exact unit URL', () => {
     assert.match(questions.find((item) => item.id === 'copilot-sdlc-04').explanation, /directly carrying out deployment/)
 })
 
+test('limitations-and-impact questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-impact-limitations-01': [0, 1, 2, 3, 4],
+        'copilot-impact-limitations-02': [0, 1, 2],
+        'copilot-impact-limitations-03': [0],
+        'copilot-impact-limitations-04': [0, 1, 2, 3],
+        'copilot-impact-limitations-05': [0, 0, 1, 0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-impact-limitations-03').explanation, /enabled everywhere/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
