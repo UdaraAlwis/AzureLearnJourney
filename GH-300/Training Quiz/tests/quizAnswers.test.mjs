@@ -153,6 +153,44 @@ test('developer-productivity questions preserve reviewed keys and their exact un
     assert.match(questions.find((item) => item.id === 'copilot-productivity-02').explanation, /review/)
 })
 
+test('developer-preference questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-developer-preferences-01': [0, 1, 2, 3, 4],
+        'copilot-developer-preferences-02': [0],
+        'copilot-developer-preferences-03': [0, 1, 2],
+        'copilot-developer-preferences-04': [0, 0, 0, 1],
+        'copilot-developer-preferences-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/3-align-with-developer-preferences'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-developer-preferences-05').explanation, /persistent model training/)
+})
+
+test('SDLC questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-sdlc-01': [0, 1, 2, 3, 4],
+        'copilot-sdlc-02': [0, 1, 2, 3],
+        'copilot-sdlc-03': [0],
+        'copilot-sdlc-04': [0, 0, 0, 1],
+        'copilot-sdlc-05': [0, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-sdlc-04').explanation, /directly carrying out deployment/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)

@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, and **Boost developer productivity with AI**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, and **AI in the Software Development Lifecycle (SDLC)**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -332,6 +332,27 @@ Copilot can reduce repetitive work and context switching, helping developers foc
 - Turn user stories into implementation drafts with related tests, documentation, validation, and error handling. Review the design and generated changes before integrating them.
 - Use Copilot to prepare for pull requests, draft constructive review comments, explore alternatives after feedback, and understand merge conflicts; a suggestion does not replace code review.
 - Orchestrated workflows can assign draft, review, documentation, and test tasks to different agents. Separate roles can improve coverage but do not guarantee correctness or production readiness.
+
+#### [Align with developer preferences](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/3-align-with-developer-preferences)
+
+Copilot can adapt assistance to the task and available project context, helping developers work in familiar styles and workflows. Its suggestions remain drafts, not guarantees of correctness, security, or production readiness.
+
+- For unfamiliar languages or frameworks, request idiomatic examples and explanations; in ambiguous situations, compare alternative suggestions.
+- Use Copilot to draft unit tests and edge cases, documentation stubs and comments, refactors that follow project conventions, and debugging explanations or diagnostic tests.
+- For data-science work, it can help draft statistical functions, data preprocessing, visualizations, and model-evaluation code. Verify that the methods fit the data and question.
+- Project context and existing patterns can influence suggestions. Do not interpret stylistic consistency as evidence that the underlying model permanently learned a developer's preferences.
+- In-editor assistance can reduce context switching, while larger feature or multi-agent workflows can draft code, tests, and documentation. Review the design, validate behavior, and check security before integrating the result.
+
+#### [AI in the Software Development Lifecycle (SDLC)](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle)
+
+Copilot can assist across the SDLC, but its role differs by phase. It drafts and analyzes work; people remain responsible for requirements, decisions, deployment, and validation.
+
+- Given requirements or user stories, Copilot can draft prototypes, initial code structures, classes, functions, and API designs. It does not directly gather or approve stakeholder requirements.
+- During design and development, it can generate boilerplate, suggest patterns and optimizations, and translate code across languages. Check that designs fit the system and that changes preserve behavior.
+- For testing and quality assurance, it can draft unit, integration, and end-to-end tests, test data, edge cases, assertions, test pipelines, quality checks, and performance scenarios. Run and review these checks; generated tests do not guarantee coverage.
+- For deployment, Copilot can help draft configuration, scripts, and documentation, but it does not itself perform the deployment process.
+- During maintenance, use Copilot to explain legacy code or errors, propose bug fixes and refactors, and update documentation; validate suggested changes against expected behavior.
+- Orchestrated workflows can separate drafting from review. A review agent can check quality, security, performance, and architectural fit, but agent output is another proposal, not a substitute for human review or a guarantee of release readiness.
 
 ### [Develop unit tests using GitHub Copilot tools](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/)
 
