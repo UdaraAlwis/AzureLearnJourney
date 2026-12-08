@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, **AI in the Software Development Lifecycle (SDLC)**, and **Understand limitations and measure impact**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, **AI in the Software Development Lifecycle (SDLC)**, **Understand limitations and measure impact**, and **Examine Visual Studio Code support for unit testing**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -365,6 +365,16 @@ Copilot can produce incorrect, insecure, or context-mismatched suggestions; perf
 - Anonymize survey responses and look for trends over time while avoiding survey fatigue. Use the current [Copilot usage metrics reference](https://docs.github.com/en/copilot/reference/copilot-usage-metrics) and [REST API documentation](https://docs.github.com/en/rest/copilot/copilot-usage-metrics); API access depends on enabled policy and authorized permissions.
 
 ### [Develop unit tests using GitHub Copilot tools](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/)
+
+#### [Examine Visual Studio Code support for unit testing](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/2-examine-visual-studio-code-support-unit-tests)
+
+Visual Studio Code and C# Dev Kit provide the environment for creating and running C# tests; Copilot can help draft and refine the test code.
+
+- C# Dev Kit supports xUnit, NUnit, and MSTest. Create a test project through **.NET: New Project...** in the Command Palette, then reference the project under test from the test project.
+- Use Test Explorer to discover, run, and debug individual tests, groups, or the full suite. Editor play controls can run or debug a test class or method.
+- Review results in Test Explorer or editor decorations; stack-trace links can navigate to the failing source location. Search the Command Palette for **Test:** commands and Settings for **Testing** options.
+- The unit's .NET 8 baseline is historical: .NET 8 support ended on November 10, 2026. Use a currently supported SDK for new projects; the current [C# Dev Kit testing guide](https://code.visualstudio.com/docs/csharp/testing) lists the extension's requirements and setup.
+- A useful workflow is to configure the test environment, generate or refine tests with Copilot, then run and maintain them in the IDE. Generated tests still need review and execution.
 
 ---
 
