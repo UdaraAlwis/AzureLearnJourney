@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, and **Manage content exclusions**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, and **Boost developer productivity with AI**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -310,7 +310,28 @@ Content exclusions help prevent Copilot from using specified files and paths as 
 - Exclusion is a guardrail, not a filesystem security boundary. An IDE may still provide semantic information about excluded files; agent tools may miss indirect file access; symlinks, remote filesystems, and third-party clients or MCP servers have limitations. Use OS and repository permissions to protect sensitive data.
 - Settings can take up to 30 minutes to reach IDEs that already loaded the policy. To verify a change promptly, reload the IDE (in VS Code, use **Developer: Reload Window**) and test both an excluded file and an included file. See GitHub's current [content-exclusion overview](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion) and [configuration guide](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot).
 
+#### [Troubleshoot common problems with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot)
+
+Troubleshoot by narrowing the symptom first: missing suggestions, file-specific exclusions, and low-quality output point to different checks.
+
+- For missing suggestions, check internet connectivity, update the Copilot extension, verify the IDE is supported, and inspect exclusions when the issue affects only some files. Check [GitHub Status](https://www.githubstatus.com/) for an active service incident.
+- If the IDE reports a Copilot server or activation error, confirm the signed-in GitHub account has Copilot access. Sign out and back in to refresh the token; collect IDE logs if the connection problem continues.
+- For exclusion behavior, a slashed Copilot status-bar icon and its tooltip can identify a rule affecting the current file. Policy updates may take up to 30 minutes to reach an already-open IDE; reload its exclusion settings to apply the change sooner.
+- For weak suggestions, add relevant context with descriptive comments and meaningful names, then refine the prompt. Experiment with the amount of detail rather than assuming longer prompts are always better. Keyboard shortcuts and command names can vary across IDEs and versions; check the current client documentation.
+- See GitHub's current [troubleshooting guide](https://docs.github.com/en/copilot/troubleshooting-github-copilot/troubleshooting-common-issues-with-github-copilot) for version-specific diagnostics and fixes.
+
 ### [Developer use cases for AI with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/)
+
+#### [Boost developer productivity with AI](https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity)
+
+Copilot can reduce repetitive work and context switching, helping developers focus on higher-level problems. Treat generated code, documentation, tests, and review suggestions as drafts to validate.
+
+- When learning a language or framework, ask for a contextual example and then ask Copilot to explain unfamiliar code or API usage.
+- Use in-editor completions and quick API references to stay in the current workflow. Add relevant comments and meaningful names to improve the context available for suggestions.
+- Automate routine work such as boilerplate, API scaffolding, configuration, sample data, unit tests, code translation, and refactoring.
+- Turn user stories into implementation drafts with related tests, documentation, validation, and error handling. Review the design and generated changes before integrating them.
+- Use Copilot to prepare for pull requests, draft constructive review comments, explore alternatives after feedback, and understand merge conflicts; a suggestion does not replace code review.
+- Orchestrated workflows can assign draft, review, documentation, and test tasks to different agents. Separate roles can improve coverage but do not guarantee correctness or production readiness.
 
 ### [Develop unit tests using GitHub Copilot tools](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/)
 

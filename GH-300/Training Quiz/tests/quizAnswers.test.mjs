@@ -115,6 +115,44 @@ test('content-exclusion questions preserve reviewed keys and their exact unit UR
     assert.match(questions.find((item) => item.id === 'copilot-content-exclusions-03').explanation, /not an operating-system permission/)
 })
 
+test('troubleshooting questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-troubleshooting-01': [0, 1, 2],
+        'copilot-troubleshooting-02': [0],
+        'copilot-troubleshooting-03': [0, 1, 2],
+        'copilot-troubleshooting-04': [0, 0, 1, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-troubleshooting-02').explanation, /fresh token/)
+})
+
+test('developer-productivity questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-productivity-01': [0, 1, 2, 3],
+        'copilot-productivity-02': [0, 1, 2, 3],
+        'copilot-productivity-03': [0],
+        'copilot-productivity-04': [0, 0, 0, 1],
+        'copilot-productivity-05': [0, 1, 2, 3],
+        'copilot-productivity-06': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-productivity-02').explanation, /review/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
