@@ -12,7 +12,7 @@ LEARNING PATH 2: [GitHub Copilot Fundamentals Part 2 of 2](https://learn.microso
 
 Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz.vercel.app/).
 
-The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, **AI in the Software Development Lifecycle (SDLC)**, **Understand limitations and measure impact**, and **Examine Visual Studio Code support for unit testing**.
+The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, **AI in the Software Development Lifecycle (SDLC)**, **Understand limitations and measure impact**, **Examine Visual Studio Code support for unit testing**, **Generate unit tests with the GitHub Copilot Chat view**, **Plan and automate test workflows using the Plan and Agent modes**, and **Extend tests with ghost text and fix failing tests**.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -375,6 +375,39 @@ Visual Studio Code and C# Dev Kit provide the environment for creating and runni
 - Review results in Test Explorer or editor decorations; stack-trace links can navigate to the failing source location. Search the Command Palette for **Test:** commands and Settings for **Testing** options.
 - The unit's .NET 8 baseline is historical: .NET 8 support ended on November 10, 2026. Use a currently supported SDK for new projects; the current [C# Dev Kit testing guide](https://code.visualstudio.com/docs/csharp/testing) lists the extension's requirements and setup.
 - A useful workflow is to configure the test environment, generate or refine tests with Copilot, then run and maintain them in the IDE. Generated tests still need review and execution.
+
+#### [Generate unit tests with the GitHub Copilot Chat view](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view)
+
+Use Chat to plan test cases or generate tests in the project's existing framework. Provide behavior and code context, then review and run the proposed tests.
+
+- Use **Ask** to explore test cases, edge conditions, or framework options without editing files. Attach the relevant method, selection, and requirements; switch to **Agent** only when ready to make changes.
+- Use `/setupTests` when the project lacks a test framework and needs scaffolding. Use `/tests` in Agent mode to draft tests for the active file or selected code, or describe the task in natural language.
+- Include expected behavior, relevant source and representative tests, framework and project conventions, and meaningful boundaries. Don't let Copilot infer every expected result from implementation code; that can encode existing bugs into tests.
+- Choose **Default Approvals** when the Agent should ask before invoking tools or terminal commands. Review the diff, then **Keep** or **Undo** changes; build and run the tests and refine them based on the results.
+- Reusable `*.instructions.md` files can specify frameworks, naming, Arrange-Act-Assert structure, or parameterized test conventions. Scope instructions to test files with `applyTo` metadata when appropriate.
+- Generated tests can miss scenarios or make incorrect assertions. Review their behavior and coverage; passing tests alone do not prove correctness.
+- See the current [VS Code guide to testing existing code with AI](https://code.visualstudio.com/docs/agents/guides/test-code-with-ai) for updated interface and workflow details.
+
+#### [Plan and automate test workflows using the Plan and Agent modes](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/4-plan-automate-tests-using-agents)
+
+Choose a Chat agent based on the work: Ask explores, Plan structures multi-step work before edits, and Agent carries out approved tasks across the workspace.
+
+- Use Ask for read-only exploration. Use Plan when scope is ambiguous, spans multiple files, or must account for conventions; it can clarify requirements and produce a reviewable implementation and verification plan before code changes.
+- Review and refine the plan, then hand it to Agent for implementation. For a clear, bounded task, Agent can work directly without an intermediate plan.
+- Agent can scaffold test projects, create test files, run tests, produce reports, and iterate on failures. Provide relevant code and framework context, choose appropriate tools, and confirm or reject tool and terminal actions.
+- Monitor the work and inspect changed files and test results. Agent automation does not replace reviewing the plan, assertions, diffs, or test behavior.
+- See the current [VS Code guide to testing existing code with AI](https://code.visualstudio.com/docs/agents/guides/test-code-with-ai) for current Chat and Agent workflows.
+
+#### [Extend tests with ghost text and fix failing tests](https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/5-extend-fix-tests-using-github-copilot)
+
+Use the smallest tool that fits the testing task: inline suggestions extend a familiar test pattern, while Chat and Agent workflows help diagnose and repair failures.
+
+- To extend an existing test file, start from a complete test pattern and add a focused comment describing the new scenario. Review the inline ghost-text suggestion, accept with **Tab** or dismiss with **Esc**, then refine and run the test.
+- For one failing test, use **Fix Test Failure** from Test Explorer; Copilot receives the test and its output. Review whether the cause is a test setup issue, an incorrect expectation, or an implementation defect before keeping changes.
+- Use `/fixTestFailure` in Chat when you need to attach more context or address several failures. Rerun the affected tests to check the proposed changes.
+- Agent can monitor a test run and attempt to fix and rerun failures. Confirm tool and terminal actions, inspect its changes, and verify the tests; a green run does not prove that assertions cover the intended behavior.
+- Ghost text works best when the file already shows the desired test style and the prompt or comment describes a specific case. Use Chat or Agent for a new test class or broader changes.
+- See the current [VS Code guide to testing existing code with AI](https://code.visualstudio.com/docs/agents/guides/test-code-with-ai) for current workflows and review safeguards.
 
 ---
 

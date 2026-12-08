@@ -229,6 +229,63 @@ test('VS Code unit-testing questions preserve reviewed keys and their exact unit
     assert.match(questions.find((item) => item.id === 'copilot-vscode-unit-tests-05').explanation, /support ended on November 10, 2026/)
 })
 
+test('Copilot Chat unit-test questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-chat-unit-tests-01': [0, 1, 2, 3],
+        'copilot-chat-unit-tests-02': [0, 1, 2],
+        'copilot-chat-unit-tests-03': [0],
+        'copilot-chat-unit-tests-04': [0, 0, 0, 1],
+        'copilot-chat-unit-tests-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-chat-unit-tests-04').explanation, /can still omit scenarios/)
+})
+
+test('Plan and Agent testing questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-plan-agent-tests-01': [0, 1, 2],
+        'copilot-plan-agent-tests-02': [0, 1, 2, 3, 4],
+        'copilot-plan-agent-tests-03': [0, 1, 2],
+        'copilot-plan-agent-tests-04': [0],
+        'copilot-plan-agent-tests-05': [0, 0, 0, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/4-plan-automate-tests-using-agents'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-plan-agent-tests-05').explanation, /does not establish that the suite covers/)
+})
+
+test('ghost-text and test-failure questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-extend-fix-tests-01': [0, 1, 2, 3],
+        'copilot-extend-fix-tests-02': [0, 1, 2],
+        'copilot-extend-fix-tests-03': [0],
+        'copilot-extend-fix-tests-04': [0],
+        'copilot-extend-fix-tests-05': [0, 0, 0, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/5-extend-fix-tests-using-github-copilot'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-extend-fix-tests-05').explanation, /do not prove complete coverage/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
