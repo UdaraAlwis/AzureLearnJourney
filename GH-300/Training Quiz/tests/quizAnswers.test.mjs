@@ -307,6 +307,25 @@ test('autonomous-development questions preserve reviewed keys and their exact un
     assert.match(questions.find((item) => item.id === 'copilot-autonomous-development-05').explanation, /does not automatically undo/)
 })
 
+test('Copilot cloud-agent setup questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-cloud-agent-setup-01': [0, 1, 2],
+        'copilot-cloud-agent-setup-02': [0, 1, 2],
+        'copilot-cloud-agent-setup-03': [0],
+        'copilot-cloud-agent-setup-04': [0, 1, 2],
+        'copilot-cloud-agent-setup-05': [0, 0, 1, 0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/1-understand-enable-github-copilot-code-agent'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-setup-05').explanation, /distinct resources/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
