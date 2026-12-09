@@ -288,6 +288,25 @@ test('ghost-text and test-failure questions preserve reviewed keys and their exa
     assert.match(questions.find((item) => item.id === 'copilot-extend-fix-tests-05').explanation, /do not prove complete coverage/)
 })
 
+test('autonomous-development questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-autonomous-development-01': [0, 1, 2, 3],
+        'copilot-autonomous-development-02': [0, 1, 2],
+        'copilot-autonomous-development-03': [0],
+        'copilot-autonomous-development-04': [0, 0, 1, 0],
+        'copilot-autonomous-development-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-agent-mode/3-explore-the-power'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-autonomous-development-05').explanation, /does not automatically undo/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
