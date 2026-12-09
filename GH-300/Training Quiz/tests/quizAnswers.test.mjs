@@ -217,6 +217,7 @@ test('VS Code unit-testing questions preserve reviewed keys and their exact unit
         'copilot-vscode-unit-tests-03': [0, 1, 2, 3],
         'copilot-vscode-unit-tests-04': [0, 0, 1, 1],
         'copilot-vscode-unit-tests-05': [0],
+        'copilot-vscode-unit-tests-06': [0],
     }
     const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/2-examine-visual-studio-code-support-unit-tests'
     for (const [id, expected] of Object.entries(expectedAnswers)) {
@@ -236,6 +237,7 @@ test('Copilot Chat unit-test questions preserve reviewed keys and their exact un
         'copilot-chat-unit-tests-03': [0],
         'copilot-chat-unit-tests-04': [0, 0, 0, 1],
         'copilot-chat-unit-tests-05': [0],
+        'copilot-chat-unit-tests-06': [0],
     }
     const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view'
     for (const [id, expected] of Object.entries(expectedAnswers)) {

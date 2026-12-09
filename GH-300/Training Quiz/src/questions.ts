@@ -2621,6 +2621,21 @@ export const questions: QuizQuestion[] = [
         explanation: '.NET 8 support ended on November 10, 2026. As of December 2026, .NET 10 is the currently supported LTS option; keep it patched. C# Dev Kit still requires a .NET SDK, and older tutorial prerequisites are not a current lifecycle recommendation.',
     },
     {
+        id: 'copilot-vscode-unit-tests-06',
+        unitTitle: 'Examine Visual Studio Code support for unit testing',
+        unitUrl: 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/2-examine-visual-studio-code-support-unit-tests',
+        format: 'single-select',
+        prompt: 'A C# application has no test project yet. Using the C# Dev Kit project templates, what is the direct way to create an xUnit test project in VS Code?',
+        choices: [
+            'Run `.NET: New Project...` from the Command Palette, select `xUnit Test Project`, and provide its name and location.',
+            'Run `/newproject` in Copilot Chat; it is the C# Dev Kit command for creating xUnit projects.',
+            'Choose `Test: Run All Tests` before any test project exists.',
+            'Create a production application project and rename its file extension to `.Tests`.',
+        ],
+        correctChoiceIndexes: [0],
+        explanation: 'C# Dev Kit provides the `.NET: New Project...` command and an xUnit Test Project template. `/newproject` is not that C# Dev Kit command, and test-running commands require a configured test project.',
+    },
+    {
         id: 'copilot-chat-unit-tests-01',
         unitTitle: 'Generate unit tests with the GitHub Copilot Chat view',
         unitUrl: 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view',
@@ -2703,6 +2718,21 @@ export const questions: QuizQuestion[] = [
         ],
         correctChoiceIndexes: [0],
         explanation: 'Workspace custom instructions can document framework, naming, structure, and parameterization preferences. An `applyTo` pattern can scope the instructions to test files, and version control shares them with the team. A single prompt does not automatically persist across future sessions.',
+    },
+    {
+        id: 'copilot-chat-unit-tests-06',
+        unitTitle: 'Generate unit tests with the GitHub Copilot Chat view',
+        unitUrl: 'https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view',
+        format: 'single-select',
+        prompt: 'A test framework is already configured, and the developer wants Copilot Chat to generate tests for code currently active in the editor. Which slash command fits?',
+        choices: [
+            '`/tests`, followed by guidance about the desired cases.',
+            '`/setupTests`, because it generates tests for any active file.',
+            '`/explain`, because it writes test files from the explanation.',
+            '`/plan`, because it automatically writes and runs the tests.',
+        ],
+        correctChoiceIndexes: [0],
+        explanation: '`/tests` generates tests for active or selected code. `/setupTests` is for scaffolding a test framework when one is not configured; it is not the command for generating tests in an established project.',
     },
     {
         id: 'copilot-plan-agent-tests-01',
