@@ -1,6 +1,6 @@
 # GH-300 GitHub Copilot Practice Quiz
 
-A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). The bank currently contains 217 original questions across 35 completed Microsoft Learn units. Questions are added only after a unit is completed and its exact URL shared. See the study notes for current unit coverage.
+A standalone Vite + React + TypeScript quiz for [GH-300 study notes](../README.md). The bank currently contains 222 original questions across 36 completed Microsoft Learn units. Questions are added only after a unit is completed and its exact URL shared. See the study notes for current unit coverage.
 
 From this directory:
 
