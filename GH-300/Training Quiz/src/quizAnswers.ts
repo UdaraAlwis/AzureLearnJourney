@@ -26,6 +26,31 @@ export function isPositional(question: QuizQuestion): boolean {
     return ['ordering', 'matching', 'dropdown', 'yes-no'].includes(question.format)
 }
 
+export function shuffleQuestionChoices(question: QuizQuestion, random = Math.random): QuizQuestion {
+    if (['true-false', 'yes-no', 'hot-area'].includes(question.format) || question.choices.length < 2) return question
+
+    const shuffled = question.choices.map((choice, originalIndex) => ({ choice, originalIndex }))
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(random() * (index + 1))
+        const current = shuffled[index]
+        shuffled[index] = shuffled[randomIndex]
+        shuffled[randomIndex] = current
+    }
+
+    if (shuffled.every((item, index) => item.originalIndex === index)) {
+        const first = shuffled[0]
+        shuffled[0] = shuffled[1]
+        shuffled[1] = first
+    }
+
+    const newIndexByOriginal = new Map(shuffled.map((item, index) => [item.originalIndex, index]))
+    return {
+        ...question,
+        choices: shuffled.map((item) => item.choice),
+        correctChoiceIndexes: question.correctChoiceIndexes.map((index) => newIndexByOriginal.get(index)!),
+    }
+}
+
 export function isAnswerComplete(question: QuizQuestion, answer: number[]): boolean {
     if (!isPositional(question)) return answer.length > 0
     const count = question.format === 'ordering' ? question.choices.length : question.rows?.length ?? 0

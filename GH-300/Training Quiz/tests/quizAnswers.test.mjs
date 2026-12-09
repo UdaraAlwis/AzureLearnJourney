@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { questions } from '../src/questions.ts'
-import { isAnswerComplete, isAnswerCorrect, isPositional } from '../src/quizAnswers.ts'
+import { isAnswerComplete, isAnswerCorrect, isPositional, shuffleQuestionChoices } from '../src/quizAnswers.ts'
 
 test('bank has unique IDs, valid answer keys and exact completed-unit URLs', () => {
     assert.equal(new Set(questions.map((question) => question.id)).size, questions.length)
@@ -49,6 +49,24 @@ test('legacy multi-select is order-independent but requires the exact set', () =
     assert.equal(isAnswerCorrect(question, [...question.correctChoiceIndexes].reverse()), true)
     assert.equal(isAnswerCorrect(question, question.correctChoiceIndexes.slice(1)), false)
     assert.equal(isAnswerCorrect(question, question.correctChoiceIndexes.map(() => question.correctChoiceIndexes[0])), false)
+})
+
+test('shuffled display choices retain correct grading and protect semantic formats', () => {
+    for (const question of questions) {
+        const originalChoices = [...question.choices]
+        const originalCorrect = [...question.correctChoiceIndexes]
+        const shuffled = shuffleQuestionChoices(question, () => 0.999999)
+
+        assert.deepEqual(question.choices, originalChoices, question.id)
+        assert.deepEqual(question.correctChoiceIndexes, originalCorrect, question.id)
+        assert.equal(isAnswerCorrect(shuffled, shuffled.correctChoiceIndexes), true, question.id)
+
+        if (['true-false', 'yes-no', 'hot-area'].includes(question.format)) {
+            assert.strictEqual(shuffled, question, question.id)
+        } else if (question.choices.length > 1) {
+            assert.notDeepEqual(shuffled.choices, originalChoices, question.id)
+        }
+    }
 })
 
 test('uppercase question includes complete code and identifies the missing call', () => {
@@ -343,6 +361,25 @@ test('Copilot cloud-agent security questions preserve reviewed keys and their ex
         assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
     }
     assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-security-04').explanation, /only reduces a subset/)
+})
+
+test('Copilot cloud-agent tracking questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-cloud-agent-tracking-01': [0, 1, 2, 3],
+        'copilot-cloud-agent-tracking-02': [0],
+        'copilot-cloud-agent-tracking-03': [0, 1, 2],
+        'copilot-cloud-agent-tracking-04': [0, 0, 0, 1],
+        'copilot-cloud-agent-tracking-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/3-assign-track-troubleshoot-copilot-code-agent-tasks'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-tracking-01').explanation, /not automatically supplied/)
 })
 
 test('answer formats have consistent cardinality and complete content', () => {

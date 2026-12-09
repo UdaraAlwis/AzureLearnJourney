@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { questions, type QuestionFormat } from './questions'
 import { AnswerInput } from './AnswerInput'
-import { answerInstructions, formatLabels, isAnswerComplete, isAnswerCorrect } from './quizAnswers'
+import { answerInstructions, formatLabels, isAnswerComplete, isAnswerCorrect, shuffleQuestionChoices } from './quizAnswers'
 import './App.css'
 
 type Progress = Record<string, boolean>
@@ -21,6 +21,7 @@ function loadProgress(): Progress {
 }
 
 function App() {
+  const [pageQuestions] = useState(() => questions.map((question) => shuffleQuestionChoices(question)))
   const [sessionQuestions, setSessionQuestions] = useState<typeof questions | null>(null)
   const [mixedPractice, setMixedPractice] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -36,7 +37,7 @@ function App() {
     }
   }, [progress])
 
-  const units = [...new Set(questions.map((item) => item.unitUrl))]
+  const units = [...new Set(pageQuestions.map((item) => item.unitUrl))]
   const unitQuestions = sessionQuestions ?? []
   const question = unitQuestions[currentIndex]
   const masteredCount = questions.filter((item) => progress[item.id]).length
@@ -50,7 +51,7 @@ function App() {
   }
 
   function beginUnit(unitUrl: string) {
-    setSessionQuestions(questions.filter((item) => item.unitUrl === unitUrl))
+    setSessionQuestions(pageQuestions.filter((item) => item.unitUrl === unitUrl))
     setMixedPractice(false)
     setCurrentIndex(0)
     setSelected([])
@@ -58,7 +59,7 @@ function App() {
   }
 
   function beginMixedPractice() {
-    const shuffled = [...questions]
+    const shuffled = [...pageQuestions]
     for (let index = shuffled.length - 1; index > 0; index -= 1) {
       const randomIndex = Math.floor(Math.random() * (index + 1))
       const currentQuestion = shuffled[index]
@@ -83,7 +84,7 @@ function App() {
   }
 
   function beginFormat(format: QuestionFormat) {
-    setSessionQuestions(questions.filter((item) => item.format === format))
+    setSessionQuestions(pageQuestions.filter((item) => item.format === format))
     setMixedPractice(false)
     setCurrentIndex(0)
     setSelected([])
@@ -141,7 +142,7 @@ function App() {
             <h2 id="format-practice-title">Practice by question type</h2>
             <div className="format-list">
               {(Object.keys(formatLabels) as QuestionFormat[]).map((format) => {
-                const count = questions.filter((item) => item.format === format).length
+                const count = pageQuestions.filter((item) => item.format === format).length
                 return count > 0 && <button className="unit-card" type="button" key={format} onClick={() => beginFormat(format)}>
                   <span className="unit-info"><strong>{formatLabels[format]}</strong><small>{count} questions</small></span>
                   <span className="unit-arrow" aria-hidden="true">↗</span>
