@@ -326,6 +326,25 @@ test('Copilot cloud-agent setup questions preserve reviewed keys and their exact
     assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-setup-05').explanation, /distinct resources/)
 })
 
+test('Copilot cloud-agent security questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-cloud-agent-security-01': [0, 1, 2, 3],
+        'copilot-cloud-agent-security-02': [0],
+        'copilot-cloud-agent-security-03': [0, 1, 2],
+        'copilot-cloud-agent-security-04': [0, 1, 1, 0],
+        'copilot-cloud-agent-security-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/2-security-risks-limitations-copilot-code-agent'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-security-04').explanation, /only reduces a subset/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
