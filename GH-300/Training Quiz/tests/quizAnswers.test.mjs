@@ -420,13 +420,31 @@ test('Copilot cloud-agent responsible-use questions preserve reviewed keys and t
     assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-responsible-use-04').explanation, /not reliable protections/)
 })
 
-test('GitHub MCP Server VS Code questions preserve reviewed keys and their exact unit URL', () => {
+test('GitHub MCP workflow questions preserve reviewed keys and their exact unit URL', () => {
     const expectedAnswers = {
-        'github-mcp-vscode-01': [0, 1, 2],
-        'github-mcp-vscode-02': [0],
-        'github-mcp-vscode-03': [0, 1, 2],
-        'github-mcp-vscode-04': [0, 0, 1, 1],
-        'github-mcp-vscode-05': [0],
+        'github-mcp-workflow-01': [0, 1, 2],
+        'github-mcp-workflow-02': [0],
+        'github-mcp-workflow-03': [0, 1, 3],
+        'github-mcp-workflow-04': [0, 0, 1, 0],
+        'github-mcp-workflow-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/mcp-server/2-simplify-workflow'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'github-mcp-workflow-03').explanation, /does not inherently grant unrestricted access/)
+})
+
+test('GitHub MCP VS Code setup questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'github-mcp-vscode-setup-01': [0, 1, 2],
+        'github-mcp-vscode-setup-02': [1, 3, 2, 0],
+        'github-mcp-vscode-setup-03': [0],
+        'github-mcp-vscode-setup-04': [0, 0, 0, 1, 0],
     }
     const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/mcp-server/3-configure-connect'
     for (const [id, expected] of Object.entries(expectedAnswers)) {
@@ -436,6 +454,7 @@ test('GitHub MCP Server VS Code questions preserve reviewed keys and their exact
         assert.deepEqual(question.correctChoiceIndexes, expected, id)
         assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
     }
+    assert.match(questions.find((item) => item.id === 'github-mcp-vscode-setup-03').explanation, /password-protected input/)
 })
 
 test('answer formats have consistent cardinality and complete content', () => {
