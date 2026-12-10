@@ -401,6 +401,43 @@ test('Copilot cloud-agent customization questions preserve reviewed keys and the
     assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-customization-02').explanation, /without per-call approval/)
 })
 
+test('Copilot cloud-agent responsible-use questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-cloud-agent-responsible-use-01': [0, 1, 2],
+        'copilot-cloud-agent-responsible-use-02': [0, 1, 2, 3],
+        'copilot-cloud-agent-responsible-use-03': [0],
+        'copilot-cloud-agent-responsible-use-04': [0, 1, 1, 0],
+        'copilot-cloud-agent-responsible-use-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/5-responsible-use-github-copilot-code-agent-github'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-cloud-agent-responsible-use-04').explanation, /not reliable protections/)
+})
+
+test('GitHub MCP Server VS Code questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'github-mcp-vscode-01': [0, 1, 2],
+        'github-mcp-vscode-02': [0],
+        'github-mcp-vscode-03': [0, 1, 2],
+        'github-mcp-vscode-04': [0, 0, 1, 1],
+        'github-mcp-vscode-05': [0],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/mcp-server/3-configure-connect'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
