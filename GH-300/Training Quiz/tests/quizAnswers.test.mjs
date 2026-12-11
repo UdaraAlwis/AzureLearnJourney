@@ -457,6 +457,23 @@ test('GitHub MCP VS Code setup questions preserve reviewed keys and their exact 
     assert.match(questions.find((item) => item.id === 'github-mcp-vscode-setup-03').explanation, /password-protected input/)
 })
 
+test('GitHub MCP Copilot Chat questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'github-mcp-chat-01': [0, 1, 3],
+        'github-mcp-chat-02': [0, 1, 2, 3],
+        'github-mcp-chat-03': [0, 0, 0, 0, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/mcp-server/4-use-github-copilot-chat'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+    assert.match(questions.find((item) => item.id === 'github-mcp-chat-02').explanation, /plan summary/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)
