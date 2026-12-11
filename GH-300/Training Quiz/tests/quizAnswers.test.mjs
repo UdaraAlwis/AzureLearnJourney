@@ -474,6 +474,77 @@ test('GitHub MCP Copilot Chat questions preserve reviewed keys and their exact u
     assert.match(questions.find((item) => item.id === 'github-mcp-chat-02').explanation, /plan summary/)
 })
 
+test('GitHub MCP reinforcement questions target Docker access, agent workflows, and PAT handling', () => {
+    const expected = {
+        'github-mcp-reinforcement-docker-01': {
+            answer: [1],
+            url: 'https://learn.microsoft.com/en-us/training/modules/mcp-server/3-configure-connect',
+        },
+        'github-mcp-reinforcement-agent-loop-01': {
+            answer: [1],
+            url: 'https://learn.microsoft.com/en-us/training/modules/mcp-server/4-use-github-copilot-chat',
+        },
+        'github-mcp-reinforcement-pat-01': {
+            answer: [1],
+            url: 'https://learn.microsoft.com/en-us/training/modules/mcp-server/3-configure-connect',
+        },
+    }
+    for (const [id, expectedQuestion] of Object.entries(expected)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, expectedQuestion.url, id)
+        assert.deepEqual(question.correctChoiceIndexes, expectedQuestion.answer, id)
+        assert.equal(question.format, 'single-select', id)
+    }
+    assert.match(questions.find((item) => item.id === 'github-mcp-reinforcement-docker-01').explanation, /does not bypass policy/)
+})
+
+test('Copilot review process questions preserve reviewed keys and their exact unit URL', () => {
+    const expectedAnswers = {
+        'copilot-review-process-01': [0, 1, 2, 3],
+        'copilot-review-process-02': [0],
+        'copilot-review-process-03': [0],
+        'copilot-review-process-04': [0, 1, 3],
+        'copilot-review-process-05': [0, 0, 0, 1],
+    }
+    const unitUrl = 'https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process'
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.unitUrl, unitUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+        assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+    }
+})
+
+test('Copilot reviewer and automatic review questions preserve reviewed keys and exact unit URLs', () => {
+    const units = [
+        ['https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github', {
+            'copilot-github-reviewer-01': [0],
+            'copilot-github-reviewer-02': [0],
+            'copilot-github-reviewer-03': [0, 0, 1, 0],
+            'copilot-github-reviewer-04': [0],
+        }],
+        ['https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot', {
+            'copilot-automated-reviews-01': [0, 1, 2],
+            'copilot-automated-reviews-02': [0],
+            'copilot-automated-reviews-03': [0],
+            'copilot-automated-reviews-04': [0, 1, 3],
+            'copilot-automated-reviews-05': [0, 0, 0, 1],
+        }],
+    ]
+    for (const [unitUrl, expectedAnswers] of units) {
+        for (const [id, expected] of Object.entries(expectedAnswers)) {
+            const question = questions.find((item) => item.id === id)
+            assert.ok(question, id)
+            assert.equal(question.unitUrl, unitUrl, id)
+            assert.deepEqual(question.correctChoiceIndexes, expected, id)
+            assert.doesNotMatch(question.prompt, /according to|this source|the source table|the unit/i, id)
+        }
+    }
+    assert.match(questions.find((item) => item.id === 'copilot-github-reviewer-04').explanation, /explicitly enabling Copilot approvals/)
+})
+
 test('answer formats have consistent cardinality and complete content', () => {
     for (const question of questions) {
         assert.ok(question.prompt.trim() && question.explanation.trim(), question.id)

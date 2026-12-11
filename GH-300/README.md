@@ -14,6 +14,8 @@ Play online: [GH-300 | GitHub Copilot Practice Quiz](https://gh300-training-quiz
 
 The local quiz app includes original practice questions only for completed Microsoft Learn units and records GH-300 progress in your browser. It currently covers **Mitigate AI risks**, **Microsoft and GitHub's six principles of responsible AI**, **GitHub Copilot, your AI pair programmer**, **Interact with Copilot**, **Set up, configure, and troubleshoot GitHub Copilot**, **Prompt engineering foundations and best practices**, **GitHub Copilot user prompt process flow**, **GitHub Copilot data**, **GitHub Copilot Large Language Models (LLMs)**, **Introduction to Copilot Spaces**, **Sharing, discoverability, and governance**, **Do's and Don'ts of working in a Space**, **Advanced GitHub Copilot features**, **Applied GitHub Copilot techniques**, **Code completion with GitHub Copilot**, **GitHub Copilot Chat**, **GitHub Copilot on GitHub.com**, **GitHub Copilot for the Command Line**, **The GitHub Copilot app**, **Explore GitHub Copilot plans and their associated management and customization features**, **Explore contractual protections in GitHub Copilot and disabling matching public code**, **Manage content exclusions**, **Troubleshoot common problems with GitHub Copilot**, **Boost developer productivity with AI**, **Align with developer preferences**, **AI in the Software Development Lifecycle (SDLC)**, **Understand limitations and measure impact**, **Examine Visual Studio Code support for unit testing**, **Generate unit tests with the GitHub Copilot Chat view**, **Plan and automate test workflows using the Plan and Agent modes**, **Extend tests with ghost text and fix failing tests**, **Explore the power of autonomous development assistance**, **Understanding and enabling Copilot in the cloud**, **Security, risks, and limitations of Copilot in the cloud**, **Assigning, tracking, and troubleshooting Copilot in the cloud**, **Customizing, extending, and validating Copilot in the cloud**, **Responsible use of Copilot in the cloud**, **Simplify your AI workflow with GitHub MCP Server**, **Configure, connect, and use GitHub MCP Server in VS Code**, and **Using GitHub MCP Server with Copilot Chat**.
 
+It also covers **What GitHub Copilot adds to the review process**, **Using Copilot as a reviewer in GitHub.com**, and **Catching issues early and automating reviews with Copilot**.
+
 From the `Training Quiz` folder, install dependencies and start the app:
 
 ```powershell
@@ -512,6 +514,35 @@ Combining MCP with Copilot Agent mode lets an agent use external tools and conte
 - GitHub's current [IDE guidance for the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server) and [VS Code MCP documentation](https://code.visualstudio.com/docs/agent-customization/mcp-servers) reflect evolving interface labels and capabilities.
 
 ### [Leveling up code reviews and pull requests with GitHub Copilot](https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/)
+
+#### [What GitHub Copilot adds to the review process](https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process)
+
+Copilot assists reviewers with explanations, suggested changes, and pull request summaries, but people remain responsible for assessing its feedback and the change itself.
+
+- Ask Copilot to explain unfamiliar code or suggest improvements to selected changes; review and adapt its suggestions before including them in feedback.
+- Copilot can suggest language-specific improvements, identify potential security issues, draft actionable comments, and help format pull request descriptions or data. Treat findings and suggested fixes as proposals, not guarantees.
+- Generate a draft pull request summary to help reviewers understand changes, and use IDE review before opening a pull request where supported. Verify generated descriptions against the actual diff.
+- Repository instructions such as `.github/copilot-instructions.md` can describe team review expectations for security, readability, or style. Instructions guide feedback but do not guarantee compliance.
+- Copilot reviews consume AI credits for model interactions; GitHub Actions runner usage for agentic pull request review is a separate billing consideration. Usage, included allowances, and runner charges depend on the plan and configuration. See the [current code review guide](https://docs.github.com/en/copilot/concepts/agents/code-review) for details.
+
+#### [Using Copilot as a reviewer in GitHub.com](https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github)
+
+On GitHub.com, request a Copilot review from the pull request's **Reviewers** menu, then assess its feedback alongside human review.
+
+- Copilot posts feedback on relevant code. Read the comments, evaluate suggested fixes, and test changes before committing them; suggestions can be incomplete or incorrect.
+- Copilot can help propose fixes for review feedback, while repository instructions can guide its review toward team standards.
+- The unit says Copilot reviews never approve a pull request. Current GitHub documentation says Copilot reviews do not count toward required approvals by default, but an explicitly enabled Copilot approval can satisfy that rule. Maintain human oversight and check the applicable repository, organization, and enterprise settings.
+- Consult the [current code review documentation](https://docs.github.com/en/copilot/concepts/agents/code-review) for approval behavior, availability, and review limitations.
+
+#### [Catching issues early and automating reviews with Copilot](https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot)
+
+Review changes in the IDE before committing, and use automated pull request reviews where consistent coverage across a team is useful.
+
+- IDE reviews can surface potential issues early, but suggestions still need validation and do not replace human sign-off.
+- Put repository-wide guidance in `.github/copilot-instructions.md`. Put scoped guidance in `.github/instructions/*.instructions.md` and specify target paths with `applyTo` glob frontmatter.
+- Depending on plan and policy, personal settings can request automatic reviews of your pull requests. Repository or organization administrators can configure active branch rulesets to request Copilot reviews for selected branches and repositories.
+- Combine automated feedback with appropriate tests, code scanning, review requirements, and conversation resolution rules. A requested review does not itself prove correctness or guarantee an approval.
+- More automatic reviews can increase AI-credit usage and, for agentic PR reviews, runner usage. Review current [automatic review and billing guidance](https://docs.github.com/en/copilot/concepts/agents/code-review) because settings and eligibility evolve.
 
 ### [Using GitHub Copilot with JavaScript](https://learn.microsoft.com/en-us/training/modules/introduction-copilot-javascript/)
 
