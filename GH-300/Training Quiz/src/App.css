@@ -283,9 +283,9 @@ h1 em {
 
 .question-panel h1 {
   margin: 23px 0 30px;
-  font-size: clamp(30px, 4.5vw, 50px);
-  line-height: 1.14;
-  letter-spacing: -.055em;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 0;
 }
 
 .artifact {
@@ -574,6 +574,10 @@ fieldset:disabled .choice {
 
   .question-panel {
     margin-top: 0;
+  }
+
+  .question-panel h1 {
+    font-size: 24px;
   }
 }
 
