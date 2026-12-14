@@ -548,20 +548,36 @@ Review changes in the IDE before committing, and use automated pull request revi
 
 ### [Using GitHub Copilot with Python](https://learn.microsoft.com/en-us/training/modules/introduction-copilot-python/)
 
-WIP
+I did not study these JavaScript and Python units while preparing for the certification.
 
-CONTINUATION PROMPT FOR LLM,
+## Certifications
+
+### GitHub Copilot
+
+Earned December 14, 2026 · Expires December 15, 2027
+
+[Verify this credential on Microsoft Learn](https://learn.microsoft.com/api/credentials/share/en-us/UdaraAlwis/F1C65E26AD6E75C?sharingId=8685C529B6F98499)
+
+![GitHub Copilot certificate awarded to Udara Alwis on December 14, 2026](Certificate/github-copilot-certification-2026.png)
+
+CONTINUATION PROMPT FOR LLM
 
 I completed this Microsoft Learn unit: [PASTE EXACT UNIT URL]
 
-Continue the GH-300 study notes and quiz incrementally. First verify the link is a single unit and read its authoritative content. Then:
+Continue the GH-300 study notes and quiz incrementally. If I provide multiple URLs, handle each completed unit separately. Before editing:
 
-- Update `GH-300/README.md` under the matching module with short plain-language notes and focused hyphen bullets; do not mark the whole module complete.
-- Add the number of original questions that best covers this completed unit only in `GH-300/Training Quiz/src/questions.ts`; there is no fixed question count. Use fewer questions for focused content and more for broad or high-value content; preserve existing questions and IDs so browser progress survives.
-- Write standalone, exam-style decision scenarios. Do not mention the training unit, its wording, or the learner. Do not copy or use remembered, leaked, dump-site, or community “actual exam” questions.
-- Use explicit formats (`single-select`, `multiple-select`, `true-false`, `ordering`, `matching`, `dropdown`, `yes-no`, `hot-area`), choosing interactions that genuinely fit the content. Use practical standalone scenarios, rationales explaining correct and plausible incorrect answers, and the exact unit URL for every question. Ordered answers use sequence indexes; row-based formats require `rows` and one correct choice index per row.
-- Include interactive formats when the completed content supports them. Do not invent a CLI workflow, force an arbitrary order onto independent actions, or claim a guaranteed official exam-format mix. Preserve original questions and IDs when adding coverage.
-- Keep the unit picker, GH-300-only localStorage progress, keyboard accessibility, and responsive layout working.
-- Do not add material from unfinished units. If the unit is inaccessible, ask for its text rather than inventing notes or questions.
-- Recheck the [GH-300 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300) for changes; run `npm run build` from `GH-300/Training Quiz`.
-- Report what was added and whether validation passed.
+- Verify each exact URL resolves to one completed Learn unit, not just a module overview, exercise, or knowledge check. Read the authoritative unit content. If it is inaccessible or its content cannot be verified, ask me for the text instead of guessing.
+- Recheck the current [GH-300 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300) for relevant objectives. Verify changing product, plan, billing, and interface details against current official GitHub or Microsoft documentation; distinguish current guidance from older Learn wording where they differ.
+
+Then make only changes supported by the completed unit:
+
+- Add concise, plain-language notes with focused hyphen bullets under the matching module in `GH-300/README.md`. Do not mark an entire module complete based on one unit. Update the completed-unit coverage list.
+- Add an appropriate number of original questions for each completed unit in `GH-300/Training Quiz/src/questions.ts`. Use exact unit URLs in every question, standalone decision scenarios, useful rationales for correct and plausible incorrect choices, and formats suited to the learning objective. Use fewer questions for narrow units and more for broad or especially important content; do not force a fixed count.
+- Use only supported formats: `single-select`, `multiple-select`, `true-false`, `ordering`, `matching`, `dropdown`, `yes-no`, and `hot-area`. Ordered answers must use sequence indexes. Row-based formats must include `rows` and one correct choice index per row. Do not force an order onto independent actions or invent workflows not in the source.
+- Never mention the Learn unit, source wording, or the learner in question prompts. Do not use copied exam items, remembered or leaked questions, dumps, or community-reported “actual exam” questions. Do not claim a guaranteed official exam format mix.
+- Follow the existing question schema and tests. Add focused answer-key and exact-URL regression assertions in the existing test file. Preserve every existing question ID and the `gh-300-github-copilot-quiz-progress-v1` localStorage key so saved mastery remains valid.
+- Update the quiz README's bank totals only after measuring the actual exported question count and distinct unit URLs; do not trust a stale documented total.
+- Preserve the unit picker, mixed practice, question-type practice, progress-based practice for incorrect and unanswered questions, per-question timer (starts when a question opens and stops on submission), randomized answer choices where supported, keyboard accessibility, responsive layout, and GH-300-only browser progress. Keep semantically fixed choices such as true/false and yes/no in their meaningful order.
+- Do not add content from unfinished units or make unrelated UI changes.
+
+From `GH-300/Training Quiz`, run `npm test`, `npm run build`, and `npm run lint`. If you change UI behavior, verify the affected flow at desktop and mobile sizes without overwriting the user's saved browser progress. Report what changed, the verified question/unit totals, and which checks passed.
