@@ -26,6 +26,10 @@ export function isPositional(question: QuizQuestion): boolean {
     return ['ordering', 'matching', 'dropdown', 'yes-no'].includes(question.format)
 }
 
+export function getProgressQuestions(questions: QuizQuestion[], progress: Record<string, boolean>, status: 'incorrect' | 'unanswered'): QuizQuestion[] {
+    return questions.filter((question) => status === 'incorrect' ? progress[question.id] === false : progress[question.id] === undefined)
+}
+
 export function shuffleQuestionChoices(question: QuizQuestion, random = Math.random): QuizQuestion {
     if (['true-false', 'yes-no', 'hot-area'].includes(question.format) || question.choices.length < 2) return question
 

@@ -229,9 +229,14 @@ h1 em {
   cursor: pointer;
 }
 
-.unit-card:hover {
+.unit-card:hover:not(:disabled) {
   border-color: var(--deep-green);
   background: #f5f9ef;
+}
+
+.unit-card:disabled {
+  cursor: not-allowed;
+  opacity: .6;
 }
 
 .unit-number {
@@ -275,10 +280,47 @@ h1 em {
   font: inherit;
 }
 
+.question-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 770px) 140px;
+  justify-content: center;
+  gap: 24px;
+}
+
 .question-panel {
   width: 100%;
   max-width: 770px;
   margin: 25px auto 60px;
+}
+
+.question-timer {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 25px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--deep-green);
+}
+
+.question-timer div {
+  display: grid;
+  gap: 5px;
+}
+
+.question-timer span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.question-timer strong {
+  color: var(--ink);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .question-panel h1 {
@@ -570,6 +612,18 @@ fieldset:disabled .choice {
 
   .site-footer {
     font-size: 10px;
+  }
+
+  .question-layout {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .question-timer {
+    position: static;
+    align-self: flex-end;
+    margin-top: 0;
   }
 
   .question-panel {

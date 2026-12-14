@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { questions } from '../src/questions.ts'
-import { isAnswerComplete, isAnswerCorrect, isPositional, shuffleQuestionChoices } from '../src/quizAnswers.ts'
+import { getProgressQuestions, isAnswerComplete, isAnswerCorrect, isPositional, shuffleQuestionChoices } from '../src/quizAnswers.ts'
 
 test('bank has unique IDs, valid answer keys and exact completed-unit URLs', () => {
     assert.equal(new Set(questions.map((question) => question.id)).size, questions.length)
@@ -13,6 +13,18 @@ test('bank has unique IDs, valid answer keys and exact completed-unit URLs', () 
         if (question.rows) assert.equal(question.rows.length, question.correctChoiceIndexes.length, question.id)
         if (question.format === 'ordering') assert.equal(question.correctChoiceIndexes.length, question.choices.length, question.id)
     }
+})
+
+test('progress practice selects latest incorrect and unanswered questions', () => {
+    const [incorrect, correct, unanswered] = questions
+    const sample = [incorrect, correct, unanswered]
+    const progress = { [incorrect.id]: false, [correct.id]: true, 'unknown-question': false }
+    assert.deepEqual(getProgressQuestions(sample, progress, 'incorrect'), [incorrect])
+    assert.deepEqual(getProgressQuestions(sample, progress, 'unanswered'), [unanswered])
+    progress[incorrect.id] = true
+    progress[unanswered.id] = false
+    assert.deepEqual(getProgressQuestions(sample, progress, 'incorrect'), [unanswered])
+    assert.deepEqual(getProgressQuestions(sample, progress, 'unanswered'), [])
 })
 
 test('all supported formats have original practice content', () => {

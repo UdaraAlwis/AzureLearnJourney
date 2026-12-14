@@ -15,6 +15,8 @@ Run `npm test` for answer-key and grading regression checks (Node.js 22.6 or new
 
 Choose **Mixed practice > All questions** for the full bank in a freshly shuffled order each time you start a session. Each question appears once per session, and the order stays fixed while answering. Unit practice remains available separately. Both modes share saved mastery and immediate answer feedback; mixed practice is not a timed mock exam or a replica of the official exam.
 
+Under **Practice by progress**, choose **Incorrect answers** to revisit questions whose latest answer was wrong, or **Unanswered questions** for questions not yet submitted in this browser. Each session keeps its starting list until you return to the picker; saved results update the counts for the next session.
+
 ## Interaction Practice
 
 Use **Practice by question type** to open a format directly, **Mixed practice** to combine every format, or **Unit practice** to stay within one completed unit.

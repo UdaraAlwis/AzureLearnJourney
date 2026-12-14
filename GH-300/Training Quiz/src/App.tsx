@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Timer } from 'lucide-react'
 import { questions, type QuestionFormat } from './questions'
 import { AnswerInput } from './AnswerInput'
-import { answerInstructions, formatLabels, isAnswerComplete, isAnswerCorrect, shuffleQuestionChoices } from './quizAnswers'
+import { answerInstructions, formatLabels, getProgressQuestions, isAnswerComplete, isAnswerCorrect, shuffleQuestionChoices } from './quizAnswers'
 import './App.css'
 
 type Progress = Record<string, boolean>
@@ -20,13 +21,37 @@ function loadProgress(): Progress {
   }
 }
 
+function QuestionTimer({ submittedAt }: { submittedAt: number | null }) {
+  const [startedAt] = useState(() => performance.now())
+  const [now, setNow] = useState(startedAt)
+
+  useEffect(() => {
+    if (submittedAt !== null) return
+    const interval = window.setInterval(() => setNow(performance.now()), 250)
+    return () => window.clearInterval(interval)
+  }, [submittedAt])
+
+  const seconds = Math.max(0, Math.floor(((submittedAt ?? now) - startedAt) / 1000))
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const time = `${hours ? `${hours}:` : ''}${String(minutes).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+
+  return (
+    <aside className="question-timer" role="timer" aria-label="Time spent on this question">
+      <Timer size={18} aria-hidden="true" />
+      <div><span>{submittedAt === null ? 'Time elapsed' : 'Time spent'}</span><strong>{time}</strong></div>
+    </aside>
+  )
+}
+
 function App() {
   const [pageQuestions] = useState(() => questions.map((question) => shuffleQuestionChoices(question)))
   const [sessionQuestions, setSessionQuestions] = useState<typeof questions | null>(null)
-  const [mixedPractice, setMixedPractice] = useState(false)
+  const [sessionLabel, setSessionLabel] = useState('')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selected, setSelected] = useState<number[]>([])
   const [submitted, setSubmitted] = useState(false)
+  const [submittedAt, setSubmittedAt] = useState<number | null>(null)
   const [progress, setProgress] = useState<Progress>(loadProgress)
 
   useEffect(() => {
@@ -41,18 +66,21 @@ function App() {
   const unitQuestions = sessionQuestions ?? []
   const question = unitQuestions[currentIndex]
   const masteredCount = questions.filter((item) => progress[item.id]).length
+  const incorrectQuestions = getProgressQuestions(pageQuestions, progress, 'incorrect')
+  const unansweredQuestions = getProgressQuestions(pageQuestions, progress, 'unanswered')
 
   function returnToPicker() {
     setSessionQuestions(null)
-    setMixedPractice(false)
+    setSessionLabel('')
     setCurrentIndex(0)
     setSelected([])
     setSubmitted(false)
+    setSubmittedAt(null)
   }
 
   function beginUnit(unitUrl: string) {
     setSessionQuestions(pageQuestions.filter((item) => item.unitUrl === unitUrl))
-    setMixedPractice(false)
+    setSessionLabel('')
     setCurrentIndex(0)
     setSelected([])
     setSubmitted(false)
@@ -67,7 +95,7 @@ function App() {
       shuffled[randomIndex] = currentQuestion
     }
     setSessionQuestions(shuffled)
-    setMixedPractice(true)
+    setSessionLabel('Mixed practice')
     setCurrentIndex(0)
     setSelected([])
     setSubmitted(false)
@@ -80,12 +108,23 @@ function App() {
       setCurrentIndex((index) => index + 1)
       setSelected([])
       setSubmitted(false)
+      setSubmittedAt(null)
     }
   }
 
   function beginFormat(format: QuestionFormat) {
     setSessionQuestions(pageQuestions.filter((item) => item.format === format))
-    setMixedPractice(false)
+    setSessionLabel('')
+    setCurrentIndex(0)
+    setSelected([])
+    setSubmitted(false)
+  }
+
+  function beginProgressPractice(status: 'incorrect' | 'unanswered') {
+    const selectedQuestions = getProgressQuestions(pageQuestions, progress, status)
+    if (selectedQuestions.length === 0) return
+    setSessionQuestions(selectedQuestions)
+    setSessionLabel(status === 'incorrect' ? 'Incorrect answers' : 'Unanswered questions')
     setCurrentIndex(0)
     setSelected([])
     setSubmitted(false)
@@ -94,6 +133,7 @@ function App() {
   function submitAnswer() {
     if (!question || submitted || !isAnswerComplete(question, selected)) return
     const correct = isAnswerCorrect(question, selected)
+    setSubmittedAt(performance.now())
     setSubmitted(true)
     setProgress((current) => ({ ...current, [question.id]: correct }))
   }
@@ -138,6 +178,19 @@ function App() {
               <span className="unit-arrow" aria-hidden="true">↗</span>
             </button>
           </section>
+          <section aria-labelledby="progress-practice-title">
+            <h2 id="progress-practice-title">Practice by progress</h2>
+            <div className="format-list">
+              <button className="unit-card" type="button" disabled={incorrectQuestions.length === 0} onClick={() => beginProgressPractice('incorrect')}>
+                <span className="unit-info"><strong>Incorrect answers</strong><small>{incorrectQuestions.length} questions · Latest answer was incorrect</small></span>
+                <span className="unit-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button className="unit-card" type="button" disabled={unansweredQuestions.length === 0} onClick={() => beginProgressPractice('unanswered')}>
+                <span className="unit-info"><strong>Unanswered questions</strong><small>{unansweredQuestions.length} questions · Not yet answered</small></span>
+                <span className="unit-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
           <section aria-labelledby="format-practice-title">
             <h2 id="format-practice-title">Practice by question type</h2>
             <div className="format-list">
@@ -167,7 +220,8 @@ function App() {
         </>
       ) : (
         <>
-          <div className="quiz-nav"><button className="back-button" type="button" onClick={returnToPicker}>← All units</button><span>{mixedPractice ? 'Mixed practice · ' : ''}{currentIndex + 1} / {unitQuestions.length}</span></div>
+          <div className="quiz-nav"><button className="back-button" type="button" onClick={returnToPicker}>← All units</button><span>{sessionLabel ? `${sessionLabel} · ` : ''}{currentIndex + 1} / {unitQuestions.length}</span></div>
+          <div className="question-layout">
           <section className="question-panel" aria-labelledby="question-title">
             <p className="kicker">{question.unitTitle} <span aria-hidden="true">/</span> QUESTION {String(currentIndex + 1).padStart(2, '0')}</p>
             <h1 id="question-title">{question.prompt}</h1>
@@ -190,6 +244,8 @@ function App() {
               </div>
             )}
           </section>
+          <QuestionTimer key={question.id} submittedAt={submittedAt} />
+          </div>
         </>
       )}
       <footer className="site-footer"><span>GH-300 / PRACTICE QUIZ</span><span>ONE UNIT AT A TIME.</span></footer>
