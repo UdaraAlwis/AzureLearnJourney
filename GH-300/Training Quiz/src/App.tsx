@@ -222,29 +222,29 @@ function App() {
         <>
           <div className="quiz-nav"><button className="back-button" type="button" onClick={returnToPicker}>← All units</button><span>{sessionLabel ? `${sessionLabel} · ` : ''}{currentIndex + 1} / {unitQuestions.length}</span></div>
           <div className="question-layout">
-          <section className="question-panel" aria-labelledby="question-title">
-            <p className="kicker">{question.unitTitle} <span aria-hidden="true">/</span> QUESTION {String(currentIndex + 1).padStart(2, '0')}</p>
-            <h1 id="question-title">{question.prompt}</h1>
-            {question.artifact && <pre className="artifact"><code>{question.artifact}</code></pre>}
-            <fieldset aria-labelledby="question-title" aria-describedby="answer-instruction" disabled={submitted}>
-              <legend className="sr-only">Answer choices</legend>
-              <p id="answer-instruction" className="answer-instruction">{answerInstructions[question.format]}</p>
-              <AnswerInput key={question.id} question={question} answer={selected} onChange={setSelected} disabled={submitted} />
-            </fieldset>
-            {!submitted ? (
-              <button className="action-button" type="button" disabled={!isAnswerComplete(question, selected)} onClick={submitAnswer}>Check answer <span aria-hidden="true">→</span></button>
-            ) : (
-              <div className="feedback" role="status" aria-live="polite">
-                <h2>{isAnswerCorrect(question, selected) ? 'Correct answer.' : 'Not quite — take another look.'}</h2>
-                {question.rows ? <ul>{question.rows.map((row, index) => <li key={index}><strong>{row}: </strong>{question.choices[question.correctChoiceIndexes[index]]}</li>)
-                }</ul> : question.format === 'ordering' ? <ol>{question.correctChoiceIndexes.map((index) => <li key={index}>{question.choices[index]}</li>)}</ol> : <p><strong>Correct: {question.correctChoiceIndexes.map((index) => question.choices[index]).join('; ')}</strong></p>}
-                <p>{question.explanation}</p>
-                <a href={question.unitUrl} target="_blank" rel="noopener noreferrer">Review the exact Microsoft Learn unit ↗</a>
-                <button className="action-button" type="button" onClick={nextQuestion}>{currentIndex === unitQuestions.length - 1 ? 'Back to units' : 'Next question'} <span aria-hidden="true">→</span></button>
-              </div>
-            )}
-          </section>
-          <QuestionTimer key={question.id} submittedAt={submittedAt} />
+            <section className="question-panel" aria-labelledby="question-title">
+              <p className="kicker">{question.unitTitle} <span aria-hidden="true">/</span> QUESTION {String(currentIndex + 1).padStart(2, '0')}</p>
+              <h1 id="question-title">{question.prompt}</h1>
+              {question.artifact && <pre className="artifact"><code>{question.artifact}</code></pre>}
+              <fieldset aria-labelledby="question-title" aria-describedby="answer-instruction" disabled={submitted}>
+                <legend className="sr-only">Answer choices</legend>
+                <p id="answer-instruction" className="answer-instruction">{answerInstructions[question.format]}</p>
+                <AnswerInput key={question.id} question={question} answer={selected} onChange={setSelected} disabled={submitted} />
+              </fieldset>
+              {!submitted ? (
+                <button className="action-button" type="button" disabled={!isAnswerComplete(question, selected)} onClick={submitAnswer}>Check answer <span aria-hidden="true">→</span></button>
+              ) : (
+                <div className="feedback" role="status" aria-live="polite">
+                  <h2>{isAnswerCorrect(question, selected) ? 'Correct answer.' : 'Not quite — take another look.'}</h2>
+                  {question.rows ? <ul>{question.rows.map((row, index) => <li key={index}><strong>{row}: </strong>{question.choices[question.correctChoiceIndexes[index]]}</li>)
+                  }</ul> : question.format === 'ordering' ? <ol>{question.correctChoiceIndexes.map((index) => <li key={index}>{question.choices[index]}</li>)}</ol> : <p><strong>Correct: {question.correctChoiceIndexes.map((index) => question.choices[index]).join('; ')}</strong></p>}
+                  <p>{question.explanation}</p>
+                  <a href={question.unitUrl} target="_blank" rel="noopener noreferrer">Review the exact Microsoft Learn unit ↗</a>
+                  <button className="action-button" type="button" onClick={nextQuestion}>{currentIndex === unitQuestions.length - 1 ? 'Back to units' : 'Next question'} <span aria-hidden="true">→</span></button>
+                </div>
+              )}
+            </section>
+            <QuestionTimer key={question.id} submittedAt={submittedAt} />
           </div>
         </>
       )}
