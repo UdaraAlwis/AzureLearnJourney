@@ -11,6 +11,8 @@ LEARNING PATH 2: Developing in Agentic AI Systems Part 2 of 2 (GH-600)
 
 ## Training Quiz
 
+Play online: [GH-600 | Agentic AI Developer Practice Quiz](https://gh600-training-quiz.vercel.app/).
+
 The local quiz includes **15 original questions across two completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
 
 From the `Training Quiz` folder, install dependencies and start the app:
