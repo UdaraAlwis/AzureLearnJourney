@@ -1,6 +1,9 @@
-# AI-900 Study Notes
+# AI-900 Study Notes — Azure AI Fundamentals
 
 AI-900 Exam guide: https://docs.microsoft.com/en-gb/learn/certifications/exams/ai-900
+
+Azure AI Fundamentals certification: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/
+
 
 LEARNING PATH 1: Get started with artificial intelligence (AI-900) 
 

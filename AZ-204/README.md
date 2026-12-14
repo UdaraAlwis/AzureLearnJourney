@@ -1,6 +1,9 @@
-# AZ-204 Study Notes
+# AZ-204 Study Notes — Azure Developer Associate
 
 AZ-204 Exam guide: https://docs.microsoft.com/en-gb/learn/certifications/exams/az-204
+
+Azure Developer Associate certification (retired): https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/
+
 
 LEARNING PATH 1: Create serverless applications (AZ-204) 
 

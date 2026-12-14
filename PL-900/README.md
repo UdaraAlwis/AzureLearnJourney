@@ -1,4 +1,11 @@
-# PL-900 Study Notes
+# PL-900 Study Notes — Power Platform Fundamentals
+
+PL-900 Exam guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+
+Power Platform Fundamentals certification: https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/
+
+Preparation note: I studied using handwritten notes; I did not keep digital notes on my PC.
+
 
 
 ## Certificate Achieved

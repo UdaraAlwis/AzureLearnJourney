@@ -1,6 +1,9 @@
-# AZ-900 Study Notes
+# AZ-900 Study Notes — Azure Fundamentals
 
 AZ-900 Exam guide: https://docs.microsoft.com/en-gb/learn/certifications/exams/az-900
+
+Azure Fundamentals certification: https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+
 
 LEARNING PATH 1: Explore Microsoft Azure cloud concepts (AZ-900) 
 

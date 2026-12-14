@@ -2,6 +2,9 @@
 
 GH-600 Exam guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600
 
+GitHub Certified: Agentic AI Developer certification: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/
+
+
 LEARNING PATH 1: Developing in Agentic AI Systems Part 1 of 2 (GH-600)
 
 LEARNING PATH 2: Developing in Agentic AI Systems Part 2 of 2 (GH-600)

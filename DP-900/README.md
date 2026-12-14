@@ -1,6 +1,9 @@
-# DP-900 Study Notes
+# DP-900 Study Notes — Azure Data Fundamentals
 
 DP-900 Exam guide: https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-900/
+
+Azure Data Fundamentals certification: https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/
+
 
 
 LEARNING PATH 1: Microsoft Azure Data Fundamentals: Explore core data concepts
