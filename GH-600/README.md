@@ -67,6 +67,10 @@ If evaluation fails or risks remain, revise the plan, adjust the changes, and ev
 
 WIP
 
+That's all the notes, good luck with the GH-600 exam! ^_^
+
+-Udara Alwis
+
 CONTINUATION PROMPT FOR LLM,
 
 I completed this Microsoft Learn unit: [[PASTE UNIT URL](https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate)]

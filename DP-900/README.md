@@ -419,6 +419,22 @@ Data Visualizations,
 - Maps
 - Interactive Reports in Power BI
 
+## Certificate Achieved
+
+### DP-900: Microsoft Certified: Azure Data Fundamentals
+
+Earned December 12, 2023.
+
+[Verify this credential on Microsoft Learn](https://learn.microsoft.com/en-us/users/udaraalwis/credentials/certification/azure-data-fundamentals?tab=credentials-tab)
+
+![Microsoft Certified: Azure Data Fundamentals certificate for Udara Alwis, earned December 12, 2023](Certificate/dp-900-azure-data-fundamentals-2023.png)
+
+That's all the notes, good luck with the DP-900 exam! ^_^
+
+-Udara Alwis
+
+
+
 
 
 

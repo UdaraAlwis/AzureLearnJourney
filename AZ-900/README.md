@@ -649,6 +649,16 @@ The finalized release after development and testing of a feature.
 
 ---
 
-That's all the notes, good luck with the AZ-900 exam! ^_^ 
+## Certificate Achieved
+
+### AZ-900: Microsoft Certified: Azure Fundamentals
+
+Earned September 12, 2020.
+
+[Verify this credential on Microsoft Learn](https://learn.microsoft.com/en-us/users/udaraalwis/credentials/certification/azure-fundamentals?tab=credentials-tab)
+
+![Microsoft Certified: Azure Fundamentals certificate for Udara Alwis, earned September 12, 2020](Certificate/az-900-azure-fundamentals-2020.png)
+
+That's all the notes, good luck with the AZ-900 exam! ^_^
 
 -Udara Alwis

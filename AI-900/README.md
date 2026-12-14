@@ -134,10 +134,6 @@ Azure Automated Machine Learning
 
 - Automated machine learning capability that automatically tries multiple pre-processing techniques and model-training algorithms in parallel
 
-...
-
-WIP
-
 ## LEARNING PATH 3: Explore computer vision (AI-900) 
 
 ### [Analyze images with the Computer Vision service](https://learn.microsoft.com/en-us/training/modules/analyze-images-computer-vision/)
@@ -339,13 +335,18 @@ Create a Bot with Azure Bot Service - easier to use automatic bot creation featu
 Connect multiple channels to the same bot for responding to users
 
 
-
-...
-
-WIP
-
 ---
 
-That's all the notes, good luck with the AI-900 exam! ^_^ 
+## Certificate Achieved
+
+### AI-900: Microsoft Certified: Azure AI Fundamentals
+
+Earned December 21, 2022.
+
+[Verify this credential on Microsoft Learn](https://learn.microsoft.com/en-us/users/udaraalwis/credentials/certification/azure-ai-fundamentals?tab=credentials-tab)
+
+![Microsoft Certified: Azure AI Fundamentals certificate for Udara Alwis, earned December 21, 2022](Certificate/ai-900-azure-ai-fundamentals-2022.png)
+
+That's all the notes, good luck with the AI-900 exam! ^_^
 
 -Udara Alwis

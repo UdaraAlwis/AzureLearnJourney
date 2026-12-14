@@ -550,15 +550,19 @@ Review changes in the IDE before committing, and use automated pull request revi
 
 I did not study these JavaScript and Python units while preparing for the certification.
 
-## Certifications
+## Certificate Achieved
 
-### GitHub Copilot
+### GH-300: GitHub Copilot
 
 Earned December 14, 2026 · Expires December 15, 2027
 
 [Verify this credential on Microsoft Learn](https://learn.microsoft.com/api/credentials/share/en-us/UdaraAlwis/F1C65E26AD6E75C?sharingId=8685C529B6F98499)
 
-![GitHub Copilot certificate awarded to Udara Alwis on December 14, 2026](Certificate/github-copilot-certification-2026.png)
+![GH-300 GitHub Copilot certificate awarded to Udara Alwis on December 14, 2026](Certificate/gh-300-github-copilot-certification-2026.png)
+
+That's all the notes, good luck with the GH-300 exam! ^_^
+
+-Udara Alwis
 
 CONTINUATION PROMPT FOR LLM
 
