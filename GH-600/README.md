@@ -11,7 +11,7 @@ LEARNING PATH 2: Developing in Agentic AI Systems Part 2 of 2 (GH-600)
 
 ## Training Quiz
 
-The local quiz app includes practice questions only for completed Microsoft Learn units. It records your progress in your browser.
+The local quiz includes **15 original questions across two completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -70,20 +70,31 @@ If evaluation fails or risks remain, revise the plan, adjust the changes, and ev
 
 WIP
 
+## Certification Goal
+
+**GitHub Certified: Agentic AI Developer (GH-600)**  
+**Status:** In progress
+
 That's all the notes, good luck with the GH-600 exam! ^_^
 
 -Udara Alwis
 
-CONTINUATION PROMPT FOR LLM,
+[CONTINUATION PROMPT FOR LLM]
 
-I completed this Microsoft Learn unit: [[PASTE UNIT URL](https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate)]
+Continue the GH-600 study notes and quiz incrementally. If I provide multiple URLs, handle each completed Microsoft Learn unit separately. Before editing:
 
-Continue the GH-600 study notes and quiz incrementally. First verify the link is a single unit and read only its authoritative content. Then:
+- Verify each exact URL resolves to one completed Learn unit, not a module overview, exercise, or knowledge check. Read the authoritative unit content. If it is inaccessible or cannot be verified, ask me for the text instead of guessing.
+- Recheck the current [GH-600 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600) for relevant objectives. Verify changing GitHub or Microsoft product, policy, and interface details against current official documentation; distinguish current guidance from older Learn wording when they differ.
 
-- Update `GH-600/README.md` in the matching learning-path/module section, preserving the existing concise note style and outline.
-- Add enough new questions for this completed unit only in `GH-600/Training Quiz/src/questions.ts`; preserve all existing questions and IDs.
-- Use explicit format metadata (`single-select`, `multiple-select`, `true-false`), clear rationales including why plausible alternatives fail, and link every question to this exact unit.
-- Ensure the unit picker, localStorage progress, accessibility, and responsive UI still work.
-- Do not add material from incomplete units or invent unsupported facts.
-- Run `npm run build` from `GH-600/Training Quiz`.
-- Report the notes/questions added and any validation failure.
+Then make only changes supported by the completed unit:
+
+- Add concise, plain-language notes with focused hyphen bullets under the matching module in `GH-600/README.md`. Do not mark an entire module complete based on one unit. Update any completed-unit coverage list.
+- Add an appropriate number of original questions for each completed unit in `GH-600/Training Quiz/src/questions.ts`. Use the exact unit URL in every question's `sourceUrl`, standalone decision scenarios, and useful rationales for the correct answer and plausible incorrect choices. Use fewer questions for narrow units and more for broad or especially important content; do not force a fixed count.
+- Use only supported formats: `single-select`, `multiple-select`, `true-false`, `ordering`, `matching`, `dropdown`, `yes-no`, and `hot-area`. Ordered answers must use sequence indexes. Row-based formats must include `rows` and one correct choice index per row. Do not force an order onto independent actions or invent workflows not in the source.
+- Never mention the Learn unit, source wording, or the learner in question prompts. Do not use copied exam items, remembered or leaked questions, dumps, or community-reported "actual exam" questions. Do not claim a guaranteed official exam format mix.
+- Preserve every existing question ID and the `agentic-ai-developer-quiz-progress` localStorage key so saved mastery remains valid. Preserve mixed practice, question-type practice, progress-based practice for incorrect and unanswered questions, per-question timing, randomized choices where supported, keyboard accessibility, responsive layout, and GH-600-only browser progress. Keep semantically fixed choices such as true/false and yes/no in their meaningful order.
+- If the quiz README documents question-bank totals or unit coverage, update them only after measuring the exported question count and distinct `sourceUrl` values; do not rely on stale totals.
+- Run `npm test` and `npm run build` from `GH-600/Training Quiz`. Run `npm run lint` if that script is available; report clearly when it is not. If UI behavior changes, verify the affected flow at desktop and mobile sizes without overwriting saved browser progress.
+- Do not add content from unfinished units or make unrelated UI changes.
+
+Report the notes and questions added, the verified question and distinct-unit totals, and which checks passed or were unavailable.

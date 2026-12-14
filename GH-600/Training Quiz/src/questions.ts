@@ -1,10 +1,12 @@
-export type QuestionFormat = 'single-select' | 'multiple-select' | 'true-false'
+export type QuestionFormat = 'single-select' | 'multiple-select' | 'true-false' | 'ordering' | 'matching' | 'dropdown' | 'yes-no' | 'hot-area'
 
 export type QuizQuestion = {
     id: string
     unitTitle: string
     format: QuestionFormat
     prompt: string
+    artifact?: string
+    rows?: string[]
     choices: string[]
     correctChoiceIndexes: number[]
     explanation: string
@@ -163,6 +165,76 @@ export const questions: QuizQuestion[] = [
         ],
         correctChoiceIndexes: [1],
         explanation: 'Repository or organization policies, such as rulesets and branch protection, can require checks to pass before merging. This turns evaluation from an informal suggestion into an enforceable gate.',
+        sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'agent-lifecycle-ordering-1',
+        unitTitle: 'Explain the agent lifecycle - plan, act, evaluate',
+        format: 'ordering',
+        prompt: 'Put the recurring stages of an agentic workflow in sequence.',
+        choices: ['Plan', 'Act', 'Evaluate'],
+        correctChoiceIndexes: [0, 1, 2],
+        explanation: 'The lifecycle proceeds through Plan, Act, and Evaluate. If evaluation finds a failure or unresolved risk, the cycle can return to planning or escalate to a person.',
+        sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'agent-lifecycle-matching-1',
+        unitTitle: 'Explain the agent lifecycle - plan, act, evaluate',
+        format: 'matching',
+        prompt: 'Match each lifecycle phase to its activity.',
+        rows: [
+            'Define scope, success criteria, and escalation paths.',
+            'Make bounded repository changes on a branch.',
+            'Review CI, code-review, and security signals.',
+        ],
+        choices: ['Plan', 'Act', 'Evaluate'],
+        correctChoiceIndexes: [0, 1, 2],
+        explanation: 'Planning establishes a reviewable approach, acting performs bounded work, and evaluation checks objective signals such as CI, reviews, and security alerts.',
+        sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'agent-lifecycle-dropdown-1',
+        unitTitle: 'Explain the agent lifecycle - plan, act, evaluate',
+        format: 'dropdown',
+        prompt: 'Complete the response to a failed evaluation.',
+        rows: ['When an evaluation finds a failed requirement, the agent should:'],
+        choices: [
+            'Revise the plan or changes, then evaluate again or escalate.',
+            'Merge immediately because planning has already finished.',
+            'Disable the failing checks so the workflow can continue.',
+        ],
+        correctChoiceIndexes: [0],
+        explanation: 'The lifecycle is iterative. Failed checks or unresolved risks call for revising the plan and changes, then evaluating again, or escalating to a human.',
+        sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'agent-lifecycle-yes-no-1',
+        unitTitle: 'Explain the agent lifecycle - plan, act, evaluate',
+        format: 'yes-no',
+        prompt: 'For each statement, decide whether it aligns with the described agent lifecycle.',
+        rows: [
+            'A plan can include success criteria and an escalation path.',
+            'An agent should treat its own confidence as an objective evaluation signal.',
+            'Workflow checks and security alerts can provide evaluation evidence.',
+        ],
+        choices: ['Yes', 'No'],
+        correctChoiceIndexes: [0, 1, 0],
+        explanation: 'Reviewable plans can specify success criteria and escalation paths. Evaluation should rely on objective system signals, not an agent’s self-assessed confidence.',
+        sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'agent-lifecycle-hot-area-1',
+        unitTitle: 'Explain the agent lifecycle - plan, act, evaluate',
+        format: 'hot-area',
+        prompt: 'Select the line that contains objective evidence used to evaluate an agent’s work.',
+        artifact: 'Agent workflow\nPlan: define scope and success criteria\nAct: make changes on a branch and open a pull request\nEvaluate: inspect workflow checks, reviews, and security alerts',
+        choices: [
+            'Plan: define scope and success criteria',
+            'Act: make changes on a branch and open a pull request',
+            'Evaluate: inspect workflow checks, reviews, and security alerts',
+        ],
+        correctChoiceIndexes: [2],
+        explanation: 'Workflow checks, review feedback, and security alerts are objective signals used during evaluation. Planning defines intent, while acting performs bounded work.',
         sourceUrl: agentLifecycleSource,
     },
 ]
