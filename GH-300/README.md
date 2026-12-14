@@ -564,9 +564,7 @@ That's all the notes, good luck with the GH-300 exam! ^_^
 
 -Udara Alwis
 
-CONTINUATION PROMPT FOR LLM
-
-I completed this Microsoft Learn unit: [PASTE EXACT UNIT URL]
+[CONTINUATION PROMPT FOR LLM]
 
 Continue the GH-300 study notes and quiz incrementally. If I provide multiple URLs, handle each completed unit separately. Before editing:
 
