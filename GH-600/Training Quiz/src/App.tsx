@@ -192,20 +192,6 @@ function App() {
                         </button>
                     </div>
                 </section>
-                <section className="practice-section unit-picker" aria-labelledby="unit-practice-title">
-                    <h2 id="unit-practice-title">Unit practice</h2>
-                    {units.map((unitTitle, index) => {
-                        const questionsInUnit = pageQuestions.filter((item) => item.sourceUrl === unitTitle)
-                        const masteredInUnit = questionsInUnit.filter((item) => progress[item.id]).length
-                        return (
-                            <button className="unit-button" type="button" key={unitTitle} onClick={() => beginUnit(unitTitle)}>
-                                <span className="unit-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                                <span className="unit-info"><strong>{questionsInUnit[0].unitTitle}</strong><small>{masteredInUnit}/{questionsInUnit.length} mastered · Practice now</small></span>
-                                <span className="unit-arrow" aria-hidden="true">↗</span>
-                            </button>
-                        )
-                    })}
-                </section>
                 <section className="practice-section format-picker" aria-labelledby="format-picker-title">
                     <h2 id="format-picker-title">Practice by question type</h2>
                     <div className="format-list">
@@ -219,6 +205,20 @@ function App() {
                             )
                         })}
                     </div>
+                </section>
+                <section className="practice-section unit-picker" aria-labelledby="unit-practice-title">
+                    <h2 id="unit-practice-title">Unit practice</h2>
+                    {units.map((unitTitle, index) => {
+                        const questionsInUnit = pageQuestions.filter((item) => item.sourceUrl === unitTitle)
+                        const masteredInUnit = questionsInUnit.filter((item) => progress[item.id]).length
+                        return (
+                            <button className="unit-button" type="button" key={unitTitle} onClick={() => beginUnit(unitTitle)}>
+                                <span className="unit-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                                <span className="unit-info"><strong>{questionsInUnit[0].unitTitle}</strong><small>{masteredInUnit}/{questionsInUnit.length} mastered · Practice now</small></span>
+                                <span className="unit-arrow" aria-hidden="true">↗</span>
+                            </button>
+                        )
+                    })}
                 </section>
             </main>
         )

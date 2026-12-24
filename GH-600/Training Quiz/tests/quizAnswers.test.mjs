@@ -7,6 +7,7 @@ const supportedFormats = ['single-select', 'multiple-select', 'true-false', 'ord
 const allowedSources = new Set([
     'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/2-define-agentic-ai',
     'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate',
+    'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane',
 ])
 
 test('bank preserves existing IDs and includes all supported formats', () => {
@@ -18,7 +19,25 @@ test('bank preserves existing IDs and includes all supported formats', () => {
     assert.equal(new Set(ids).size, ids.length)
     for (const id of originalIds) assert.ok(ids.includes(id), id)
     assert.deepEqual([...new Set(questions.map((question) => question.format))].sort(), [...supportedFormats].sort())
-    assert.equal(questions.length, 15)
+    assert.equal(questions.length, 21)
+})
+
+test('system-of-record questions preserve reviewed answer keys and exact source URL', () => {
+    const sourceUrl = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane'
+    const expectedAnswers = {
+        'github-control-plane-1': [0, 1, 2],
+        'github-control-plane-2': [0, 1, 2],
+        'github-control-plane-3': [0],
+        'github-control-plane-4': [1],
+        'github-control-plane-5': [0],
+        'github-control-plane-6': [0, 1, 0],
+    }
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.sourceUrl, sourceUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+    }
 })
 
 test('all questions have valid keys and exact completed-unit URLs', () => {

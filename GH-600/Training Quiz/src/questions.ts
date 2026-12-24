@@ -15,6 +15,7 @@ export type QuizQuestion = {
 
 const defineAgenticAiSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/2-define-agentic-ai'
 const agentLifecycleSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate'
+const githubControlPlaneSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane'
 
 // Add questions only after the learner provides a completed Microsoft Learn unit page.
 export const questions: QuizQuestion[] = [
@@ -236,5 +237,95 @@ export const questions: QuizQuestion[] = [
         correctChoiceIndexes: [2],
         explanation: 'Workflow checks, review feedback, and security alerts are objective signals used during evaluation. Planning defines intent, while acting performs bounded work.',
         sourceUrl: agentLifecycleSource,
+    },
+    {
+        id: 'github-control-plane-1',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'multiple-select',
+        prompt: 'A team needs to reconstruct why an agent proposed a change, what it changed, and how the proposal was evaluated. Which GitHub artifacts can provide that record?',
+        choices: [
+            'Issues and discussions describing intent',
+            'Commits and pull requests containing the proposed change',
+            'Workflow runs, artifacts, and review history',
+            'Only the agent\'s current private conversation',
+        ],
+        correctChoiceIndexes: [0, 1, 2],
+        explanation: 'Issues and discussions can record intent, commits and pull requests capture changes, and workflow artifacts and review history retain evaluation evidence and decisions. A private conversation alone is not the repository record.',
+        sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'github-control-plane-2',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'matching',
+        prompt: 'Match each repository requirement to the GitHub control that most directly addresses it.',
+        rows: [
+            'Request review from specialists for changes to a sensitive path.',
+            'Require CI evidence before a protected branch can be merged.',
+            'Gate a deployment job and its environment secrets on approval.',
+        ],
+        choices: ['CODEOWNERS', 'Required status checks', 'Environment protection rules'],
+        correctChoiceIndexes: [0, 1, 2],
+        explanation: 'CODEOWNERS routes review requests by path, required status checks enforce configured CI requirements, and environment protection rules gate jobs that reference that environment. Owner approval requires a separate configured review rule.',
+        sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'github-control-plane-3',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'single-select',
+        prompt: 'A repository uses CODEOWNERS for workflow files. Its administrator wants owner approval to be mandatory before protected-branch merges. What else should be configured?',
+        choices: [
+            'A branch protection rule or ruleset requiring code-owner review',
+            'A CODEOWNERS entry alone, because it automatically blocks every merge',
+            'A workflow artifact containing a list of the owners',
+            'A deployment environment without review requirements',
+        ],
+        correctChoiceIndexes: [0],
+        explanation: 'CODEOWNERS routes review requests; a configured branch protection rule or ruleset can require code-owner approval. An owner list or an unprotected environment alone does not enforce that merge gate.',
+        sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'github-control-plane-4',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'single-select',
+        prompt: 'A workflow has several jobs, but only one needs permission to write an issue. How should the team limit the workflow token?',
+        choices: [
+            'Give every job broad write access to avoid future failures.',
+            'Use restrictive default permissions and grant the necessary write permission to the specific job.',
+            'Remove all review requirements because the workflow uses a token.',
+            'Assume token permissions do not affect what an agent-triggered workflow can do.',
+        ],
+        correctChoiceIndexes: [1],
+        explanation: 'Least privilege means limiting the token to the minimum necessary access and granting additional permission only where needed. Broad writes increase exposure, while removing reviews or ignoring token scope does not constrain execution.',
+        sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'github-control-plane-5',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'single-select',
+        prompt: 'An agent-triggered deployment job references a production environment with required reviewers and environment secrets. What happens before the job can access those secrets?',
+        choices: [
+            'The job must satisfy the configured environment protection rules, such as required approval.',
+            'Opening any pull request immediately releases all environment secrets to every job.',
+            'CODEOWNERS alone grants the agent access to the environment secrets.',
+            'The job skips environment rules whenever it was started by an agent.',
+        ],
+        correctChoiceIndexes: [0],
+        explanation: 'A job referencing a protected environment must pass its configured rules before running or accessing its environment secrets. A pull request or CODEOWNERS entry does not replace environment approval, and agent initiation does not itself bypass the rules.',
+        sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'github-control-plane-6',
+        unitTitle: 'Describe GitHub as the system of record and control plane',
+        format: 'yes-no',
+        prompt: 'For each statement about supervising an agent-proposed pull request, select yes if it is accurate.',
+        rows: [
+            'Configured required status checks can make CI evidence a merge requirement.',
+            'A CODEOWNERS file automatically requires owner approval even when no review rule is enabled.',
+            'Enforcement depends on applicable policy, permissions, and any allowed bypasses.',
+        ],
+        choices: ['Yes', 'No'],
+        correctChoiceIndexes: [0, 1, 0],
+        explanation: 'Required checks can gate merges when configured. CODEOWNERS requests reviewers but requires a separate rule to mandate owner approval. Actual enforcement also depends on the applicable rules and bypass permissions.',
+        sourceUrl: githubControlPlaneSource,
     },
 ]

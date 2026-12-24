@@ -214,6 +214,11 @@ h2 {
     min-width: 0;
 }
 
+.unit-picker .unit-info {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
 .unit-number {
     flex: 0 0 auto;
     color: #7ee7c3;

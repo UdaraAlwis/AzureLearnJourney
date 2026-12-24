@@ -13,7 +13,7 @@ LEARNING PATH 2: Developing in Agentic AI Systems Part 2 of 2 (GH-600)
 
 Play online: [GH-600 | Agentic AI Developer Practice Quiz](https://gh600-training-quiz.vercel.app/).
 
-The local quiz includes **15 original questions across two completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
+The local quiz includes **21 original questions across three completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -55,6 +55,17 @@ Agentic systems use a continuous Plan → Act → Evaluate loop until success cr
 - **Evaluate:** Use objective system signals: CI workflow runs, status checks, code review, code scanning, secret scanning, and dependency alerts.
 
 If evaluation fails or risks remain, revise the plan, adjust the changes, and evaluate again. Rulesets and branch protection can enforce passing checks before a pull request merges.
+
+#### [Describe GitHub as the system of record and control plane](https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane)
+
+GitHub provides a record of agent work and, when controls are configured, a place to supervise and constrain it.
+
+- **System of record:** Issues and discussions capture intent; repositories, branches, commits, and pull requests capture changes; workflow runs, artifacts, and review history record evidence and decisions.
+- **Control plane:** Pull requests make proposals reviewable. Configured required reviews, status checks, rulesets, and branch protection can gate merges; enforcement depends on policy, permissions, and any authorized bypasses.
+- `CODEOWNERS` routes review requests by path. Requiring a code owner's approval is a separate branch-protection or ruleset setting; draft pull requests do not automatically request code-owner reviews until ready for review.
+- Apply least privilege to Actions workflow tokens and tool credentials: use restrictive defaults and grant additional permissions only to jobs that need them.
+- Jobs referencing a protected environment must satisfy its configured rules before running or accessing its environment secrets. Required reviewers can gate sensitive deployments; availability and bypass settings vary.
+- Some agent pull-request workflows require a human to approve workflow execution. These controls are configuration-dependent, not automatic guarantees. See [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), [workflow token permissions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication), and [environment protection](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
 ### [Designing Agent Architecture and SDLC Integration](https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/)
 
