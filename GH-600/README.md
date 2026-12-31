@@ -13,7 +13,7 @@ LEARNING PATH 2: Developing in Agentic AI Systems Part 2 of 2 (GH-600)
 
 Play online: [GH-600 | Agentic AI Developer Practice Quiz](https://gh600-training-quiz.vercel.app/).
 
-The local quiz includes **21 original questions across three completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
+The local quiz includes **27 original questions across four completed Microsoft Learn units**. It supports single-select, multiple-select, true/false, ordering, matching, dropdown completion, yes/no grids, and simplified code/workflow hot areas. It also includes mixed practice, question-type practice, incorrect and unanswered review, per-question timing, randomized choices where supported, browser-based mastery tracking, and links to the exact source unit.
 
 From the `Training Quiz` folder, install dependencies and start the app:
 
@@ -66,6 +66,17 @@ GitHub provides a record of agent work and, when controls are configured, a plac
 - Apply least privilege to Actions workflow tokens and tool credentials: use restrictive defaults and grant additional permissions only to jobs that need them.
 - Jobs referencing a protected environment must satisfy its configured rules before running or accessing its environment secrets. Required reviewers can gate sensitive deployments; availability and bypass settings vary.
 - Some agent pull-request workflows require a human to approve workflow execution. These controls are configuration-dependent, not automatic guarantees. See [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), [workflow token permissions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication), and [environment protection](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+
+#### [Identify responsibilities, risks, anti-patterns, and traceability needs](https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability)
+
+Agents can execute work, but people and teams remain accountable for outcomes and for the controls governing that work.
+
+- Accountable parties define the task, set permissions, choose and configure controls, and approve the resulting change. A pull request makes the proposal visible while keeping acceptance a human decision.
+- Watch for **planless execution**, **over-permissioned agents**, **hidden reasoning** (missing assumptions or decisions), and **blind trust in automation**. A passing CI run only covers the checks that actually ran.
+- Mitigate planless work with an inspectable plan or rationale in the pull request and review before merge. Limit token and tool permissions, restrict workflow triggers, and protect sensitive environments.
+- Preserve context by recording assumptions, decision points, and links to workflow evidence. Combine checks with CODEOWNERS, required reviews, and risk-based approval rather than relying on automation alone.
+- Maintain a reconstructable audit trail: stated goal, inspectable plan, bounded branch and commits, workflow evidence and artifacts, human review and approval, and a clear outcome such as merge, revert, or escalation.
+- Relevant evidence can include review comments, workflow runs and uploaded artifacts, code or secret scanning results, and organization audit-log events where available. Traceability helps explain what changed, who approved it, what evidence existed, and what happened next.
 
 ### [Designing Agent Architecture and SDLC Integration](https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/)
 

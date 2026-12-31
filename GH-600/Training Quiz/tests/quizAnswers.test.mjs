@@ -8,6 +8,7 @@ const allowedSources = new Set([
     'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/2-define-agentic-ai',
     'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate',
     'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane',
+    'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability',
 ])
 
 test('bank preserves existing IDs and includes all supported formats', () => {
@@ -19,7 +20,25 @@ test('bank preserves existing IDs and includes all supported formats', () => {
     assert.equal(new Set(ids).size, ids.length)
     for (const id of originalIds) assert.ok(ids.includes(id), id)
     assert.deepEqual([...new Set(questions.map((question) => question.format))].sort(), [...supportedFormats].sort())
-    assert.equal(questions.length, 21)
+    assert.equal(questions.length, 27)
+})
+
+test('responsibility and traceability questions preserve reviewed keys and exact source URL', () => {
+    const sourceUrl = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability'
+    const expectedAnswers = {
+        'agent-risks-traceability-1': [1],
+        'agent-risks-traceability-2': [0, 1, 2],
+        'agent-risks-traceability-3': [0, 1, 2, 3],
+        'agent-risks-traceability-4': [0, 1, 2, 3],
+        'agent-risks-traceability-5': [1],
+        'agent-risks-traceability-6': [1, 0, 1],
+    }
+    for (const [id, expected] of Object.entries(expectedAnswers)) {
+        const question = questions.find((item) => item.id === id)
+        assert.ok(question, id)
+        assert.equal(question.sourceUrl, sourceUrl, id)
+        assert.deepEqual(question.correctChoiceIndexes, expected, id)
+    }
 })
 
 test('system-of-record questions preserve reviewed answer keys and exact source URL', () => {

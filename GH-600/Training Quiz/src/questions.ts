@@ -16,6 +16,7 @@ export type QuizQuestion = {
 const defineAgenticAiSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/2-define-agentic-ai'
 const agentLifecycleSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/3-explain-agent-lifecycle-plan-act-evaluate'
 const githubControlPlaneSource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/4-describe-github-system-record-control-plane'
+const agentRisksTraceabilitySource = 'https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability'
 
 // Add questions only after the learner provides a completed Microsoft Learn unit page.
 export const questions: QuizQuestion[] = [
@@ -327,5 +328,103 @@ export const questions: QuizQuestion[] = [
         correctChoiceIndexes: [0, 1, 0],
         explanation: 'Required checks can gate merges when configured. CODEOWNERS requests reviewers but requires a separate rule to mandate owner approval. Actual enforcement also depends on the applicable rules and bypass permissions.',
         sourceUrl: githubControlPlaneSource,
+    },
+    {
+        id: 'agent-risks-traceability-1',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'single-select',
+        prompt: 'An agent implements a requested change and opens a pull request. Who remains accountable for the outcome and the controls around that work?',
+        choices: [
+            'The agent, because it performed the implementation.',
+            'The people and teams who define the task, set permissions, configure controls, and approve the change.',
+            'The CI system, if the required build checks pass.',
+            'The repository, because it stores the pull request.',
+        ],
+        correctChoiceIndexes: [1],
+        explanation: 'Execution can be delegated, but accountability remains with the people and teams that define the task, set permissions, choose controls, and approve the result. CI and repository records provide evidence; they do not assume responsibility.',
+        sourceUrl: agentRisksTraceabilitySource,
+    },
+    {
+        id: 'agent-risks-traceability-2',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'multiple-select',
+        prompt: 'A review finds that an agent started editing without a plan, had broad repository and secret access, and left no decision trail. Which anti-patterns are present? Select all that apply.',
+        choices: [
+            'Planless execution',
+            'Over-permissioned agent access',
+            'Hidden reasoning or missing decision context',
+            'Blind trust in automation',
+            'Risk-based approval of sensitive changes',
+        ],
+        correctChoiceIndexes: [0, 1, 2],
+        explanation: 'Starting without an inspectable plan is planless execution; excessive repository or secret access is over-permissioning; and missing assumptions or decision points hides how the result was reached. Blind trust is a separate anti-pattern where passing checks is treated as sufficient by itself.',
+        sourceUrl: agentRisksTraceabilitySource,
+    },
+    {
+        id: 'agent-risks-traceability-3',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'matching',
+        prompt: 'Match each agent-workflow risk to a GitHub-oriented mitigation.',
+        rows: [
+            'A pull request has a diff but no inspectable plan or rationale.',
+            'A workflow token and agent credentials can write broadly and access secrets unnecessarily.',
+            'A pull request shows only the final diff, with no assumptions or decision trail.',
+            'The team treats passing CI as sufficient reason to merge any change.',
+        ],
+        choices: [
+            'Require a plan or rationale in the pull request and review before merge.',
+            'Use least-privilege credentials, restrict triggers, and gate sensitive environments.',
+            'Record the plan, assumptions, decisions, and links to workflow evidence.',
+            'Combine checks with CODEOWNERS, required reviews, and risk-based approvals.',
+        ],
+        correctChoiceIndexes: [0, 1, 2, 3],
+        explanation: 'An inspectable plan addresses planless execution; least privilege and environment protections reduce excessive access; recording assumptions and decisions improves traceability; and combining CI with review and risk-based approval avoids treating automation as infallible.',
+        sourceUrl: agentRisksTraceabilitySource,
+    },
+    {
+        id: 'agent-risks-traceability-4',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'multiple-select',
+        prompt: 'A team wants enough traceability to reconstruct an agent contribution after a regression. Which items belong in the audit trail? Select all that apply.',
+        choices: [
+            'A stated goal, such as a linked issue or pull request description',
+            'An inspectable plan and bounded branch/commit changeset',
+            'Workflow runs, uploaded artifacts, and relevant scan results',
+            'Human review, approval, and the final outcome such as merge, revert, or escalation',
+            'Only the agent’s final response, without links to repository activity',
+        ],
+        correctChoiceIndexes: [0, 1, 2, 3],
+        explanation: 'A useful audit trail connects intent, plan, bounded changes, automated evidence, human judgment, and outcome. A final response alone cannot reconstruct what changed, what evidence existed, or who approved it.',
+        sourceUrl: agentRisksTraceabilitySource,
+    },
+    {
+        id: 'agent-risks-traceability-5',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'single-select',
+        prompt: 'An agent’s pull request passes CI, but it changes a sensitive workflow and has no documented rationale. What is the best review decision?',
+        choices: [
+            'Merge it because passing CI proves the change is appropriate and low risk.',
+            'Review its plan and rationale, route it to the relevant owners, and apply risk-appropriate approval before deciding.',
+            'Skip human review because the agent already evaluated its own work.',
+            'Delete the workflow checks because they did not detect the missing rationale.',
+        ],
+        correctChoiceIndexes: [1],
+        explanation: 'Checks validate only what they are designed to detect. For a sensitive change, reviewers need an inspectable rationale and appropriate owner and risk-based review; passing CI alone does not establish that the change is complete or safe.',
+        sourceUrl: agentRisksTraceabilitySource,
+    },
+    {
+        id: 'agent-risks-traceability-6',
+        unitTitle: 'Identify responsibilities, risks, anti-patterns, and traceability needs',
+        format: 'yes-no',
+        prompt: 'For each statement about agent accountability and traceability, select yes if it is accurate.',
+        rows: [
+            'Delegating code changes to an agent transfers accountability for the result to the agent.',
+            'Workflow runs and review history can help explain how an agent contribution was evaluated.',
+            'Passing CI by itself proves an agent change is complete, appropriate, and low risk.',
+        ],
+        choices: ['Yes', 'No'],
+        correctChoiceIndexes: [1, 0, 1],
+        explanation: 'People and teams remain accountable when an agent executes work. Workflow runs and review history contribute to traceability, while passing CI is evidence only for the checks that ran and does not prove every aspect of a change is sound.',
+        sourceUrl: agentRisksTraceabilitySource,
     },
 ]
